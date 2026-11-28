@@ -31,7 +31,8 @@
 body{
     display: grid;
     grid-template-columns: 0.2fr 2fr 0.2fr;
-    grid-template-rows: auto; 
+    grid-template-rows: auto;
+    padding-top: calc(68.6px + 3pc);
 }
 button{
     cursor: pointer;
@@ -43,12 +44,18 @@ header{
     display: flex;
     align-items: center;
     justify-content: space-around;
-    padding: 1pc;
+    padding: 10px;
     grid-column: 1/4;
     grid-row: 1;
     margin-bottom: 3pc;
     font-family: var(--font-sub);
     letter-spacing: 0.07pc;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background-color: white;
 }
 
 #logoNome{
@@ -59,14 +66,35 @@ header{
 #navbar{
     display: flex;
     align-items: center;
-    gap: 2pc;
+    gap: 32px;
 }
 
 #navbar a{
     text-decoration: none;
     color: grey;
     font-weight: bold;
+    position: relative;
+    transition: color 0.3s ease;
 
+}
+
+#navbar a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background-color: var(--vermelho);
+    transition: width 0.35s ease;
+}
+
+#navbar a:hover{
+    color: var(--vermelho);
+}
+
+#navbar a:hover::after{
+    width: 100%;
 }
 
 #navbar a::placeholder{
@@ -79,7 +107,7 @@ header{
 #botao{
     display: flex;
     align-items: center;
-    gap: 2pc;
+    gap: 32px;
 }
 
 #login{
@@ -131,7 +159,7 @@ main{
     grid-column: 1;
 }
 #inicio_card h1{
-    font-size: 7.5pc;
+    font-size: 6pc;
     font-weight: 900;
     font-family: var(--font-prin);
     
@@ -153,6 +181,7 @@ main{
     display: flex;
     gap: 2pc;
     grid-column: 1;
+    margin-top: 1pc;
 }
 #apreda{
 
@@ -180,8 +209,13 @@ main{
 #img_cartas{
     grid-column: 2;
     grid-row: 1;
-    width: 55pc;
+    width: 40pc;
+    /* transition: transform 0.8s ease; */
 }
+
+/* #cartas:hover #img_cartas{
+    transform: rotate(360deg);
+} */
 
 
 
@@ -230,7 +264,7 @@ main{
 
 .card{
     width: 100%;
-    padding: 3pc 0;
+    padding: 2.5pc 0;
 
     display: flex;
     flex-direction: column;
@@ -366,6 +400,21 @@ main{
 .partida_valendo{
     color: var(--amarelo);
     font-weight: bold;
+}
+
+/* !!!!!!!! */
+#btn_mais_uma{
+    display: none;
+    background-color: #191a17;
+    border: 2px solid var(--borda_btMeno);
+    color: #a3a2a3;
+    font-weight: bold;
+    padding: 1pc;
+    border-radius: 2pc;
+}
+
+#placar_placar:has(#vitoria[style*="display: block"]) #btn_mais_uma{
+    display: block;
 }
 #vitoria {
          

@@ -21,17 +21,14 @@
 
         
         <nav id="navbar">
-            <a href="">Placar</a>
-            <a href="">Ranking</a>
-            <a href="">Como jogar</a>
-            <a href="">Dicas</a>
+            <a href="#placar">Placar</a>
+            <a href="#como_jogar">Como jogar</a>
+            <a href="#dicas">Dicas</a>
          </nav>
         
 
         <div id="botao">
             <a id="login" href="./login.html">Login</a>
-
-            <!-- <a id='login' href="">Login</a> -->
             <a id='cadastrase'href="./cadastro.html">Criar conta</a>
 
         </div>
@@ -50,7 +47,8 @@
                 Blefe. <span>Vença.</span> </h1>
                 <p id="texto_inicio">Marque os pontos da sua partida, acompanhe os melhores da mesa e aprenda tudo para mandar bem no truco.</p>
                 
-            </div>
+            </div> 
+
             <div id="cartas">
 
                 <img id="img_cartas" src="./assets/cartas.png" alt="">
@@ -59,7 +57,7 @@
             <div id="botao_inicio">
 
                 <a href="" id="apreda">Aprender a jogar</a>
-                <a href="" id="entrar">Entrar no ranking</a>
+                <a href="" id="entrar">Monitorar partidas</a>
 
             </div>
 
@@ -103,7 +101,9 @@
                     </div>
 
                     <p class="partida_valendo" id="partida_valendo">VALENDO 1</p> 
-                    
+
+                    <button id="btn_mais_uma" onclick="reiniciarPartida()">Mais uma rodada</button>
+
                 </div>
 
 
@@ -111,7 +111,6 @@
                     <img id="nipe_espada" src="./assets/espadas.png" alt="">
                     <p class="dupla">EQUIPE 01</p>
                     <input  id="nome_time2" type="text" value="R||M">
-                    <!-- <h1 class="nome_equipe">R||M</h1> -->
                     <h1 class="ponto" id="ponto_time2">0</h1>
                     <div class="placar_botao">
                         <button id="btn_menos2" class="menosUm" onclick="subtrairPonto(2)">-1</button>
@@ -122,6 +121,7 @@
             </div>
 
         </section>
+        
 <!-- 
         <section id="raking">
 

@@ -1,21 +1,39 @@
-
-
-/*
-tabelas do projeto
-*/
 create database truco;
-
 use truco;
 
-create table usuario (
-
-	idUsuario int primary key auto_increment,
-    nome varchar(45),
-    email varchar(45),
-    senha varchar(45),  
-    constraint chkEmail check (email like '%@%')
-
+create table Usuario (
+    idUsuario int primary key auto_increment,
+    nome      varchar(50) not null,
+    email     varchar(50) not nulL unique,
+    senha 	  varchar(50) not null,
+    criadoEm  datetime not null default current_timestamp
 );
 
-insert into usuario (nome, email, senha) values 
-	('teste', 'testes@gmail.com' , '12345688');
+create table Grupo (
+    idGrupo    int primary key auto_increment,
+    nome       varchar(100)  not null,
+    modalidade varchar(5)not null,
+    criadoEm   datetime not null default current_timestamp,
+    check (modalidade in ('Solo','Dupla', 'Trio'))
+);
+
+create table GrupoIntegrante (
+    idIntegrante    int not null,
+    Usuario_idUsuario int not null,
+    primary key (idIntegrante, Usuario_idUsuario),
+    foreign key (idIntegrante) references Grupo(idGrupo),
+    foreign key (Usuario_idUsuario) references Usuario(idUsuario)
+);
+
+create table Partida (
+    idPartida              int primary key auto_increment,
+    idIntegrante_Vencedor int not null,
+    idIntegrante_Perdedor int not null,
+    pontosVencedor         int not null,
+    pontosPerdedor         int ,
+    jogadaEm               datetime not null,
+    foreign key (idIntegrante_Vencedor) references Grupo(idGrupo),
+    foreign key (idIntegrante_Perdedor) references Grupo(idGrupo),
+    check (idIntegrante_Vencedor <> idIntegrante_Perdedor),
+    check (pontosPerdedor >= 0 and pontosVencedor > pontosPerdedor)
+);
