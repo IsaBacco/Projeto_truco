@@ -49,22 +49,22 @@
 
             <div class="cards_resumo" id="card_taxa">
                 <p class="resumo_nome">Taxa de vitória</p>
-                <h1 class="resumo_valor">71<span>%</span></h1>
-                <p class="resumo_rodape"><b>+5,4%</b> vs. mês anterior</p>
+                <h1 class="resumo_valor" id="valor_taxa">—<span>%</span></h1>
+                <p class="resumo_rodape" id="rodape_taxa">carregando...</p>
             </div>
 
             <div class="cards_resumo">
                 <p class="resumo_nome">Sequência atual</p>
-                <h1 class="resumo_valor">6 <span>vitórias</span></h1>
-                <p class="resumo_rodape">Seu recorde é de 9</p>
+                <h1 class="resumo_valor" id="valor_sequencia">— <span>vitórias</span></h1>
+                <p class="resumo_rodape" id="rodape_sequencia">carregando...</p>
             </div>
 
             <div class="cards_resumo">
                 <p class="resumo_nome">Total de partidas</p>
-                <h1 class="resumo_valor">148 <span>no total</span></h1>
-                <p class="resumo_rodape"><b>+12</b> neste mês</p>
+                <h1 class="resumo_valor" id="valor_total">— <span>no total</span></h1>
+                <p class="resumo_rodape" id="rodape_total">carregando...</p>
 
-                <div id="barras">
+                <!-- <div id="barras">
                     <div id="barra1"></div>
                     <div id="barra2"></div>
                     <div id="barra3"></div>
@@ -73,7 +73,7 @@
                     <div id="barra6" class="barra_vermelha"></div>
                     <div id="barra7" class="barra_vermelha"></div>
                     <div id="barra8" class="barra_vermelha"></div>
-                </div>
+                </div> -->
             </div>
 
         </section>
@@ -186,30 +186,77 @@
 
     <script>
     
-        let periodos = {
-            "7d": {
-                datas: ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Hoje"],
-                taxas: [66, 67, 65, 68, 69, 70, 71],
-                variacao: "+5,0%"
-            },
-            "30d": {
-                datas: ["01 mai", "08 mai", "15 mai", "22 mai", "26 mai", "Hoje"],
-                taxas: [52, 60, 58, 68, 66, 71],
-                variacao: "+5,4%"
-            },
-            "3m": {
-                datas: ["Mar", "Abr", "Mai", "Hoje"],
-                taxas: [58, 63, 66, 71],
-                variacao: "+13,0%"
-            },
-            "1a": {
-                datas: ["Jun", "Ago", "Out", "Dez", "Fev", "Abr", "Hoje"],
-                taxas: [51, 55, 54, 60, 63, 66, 71],
-                variacao: "+20,0%"
-            }
-        };
+        // ID do usuário logado (guardado no login) — sem ele, volta pro login.
+        let idUsuario = sessionStorage.ID_USUARIO;
+        if (idUsuario == null || idUsuario == "") {
+            window.location = "../login.html";
+        }
 
         let grafico = null;
+        let periodoAtual = "30d";
+
+        // Formata número no padrão brasileiro: 68.75 -> "68,75"
+        function formatarNumero(valor, casas) {
+            if (valor == null) {
+                return "—";
+            }
+            return valor.toLocaleString("pt-BR", {
+                minimumFractionDigits: casas,
+                maximumFractionDigits: casas
+            });
+        }
+
+        // Formata variação com sinal: 24.67 -> "+24,7" / -3.2 -> "-3,2"
+        function formatarVariacao(valor) {
+            if (valor == null) {
+                return null;
+            }
+            let sinal = valor >= 0 ? "+" : "";
+            return sinal + formatarNumero(valor, 1);
+        }
+
+        // Preenche os 3 cards de KPI com /dashboard/kpis/:id
+        function carregarKpis() {
+            fetch(`/dashboard/kpis/${idUsuario}`)
+                .then(function (resposta) {
+                    if (!resposta.ok) {
+                        throw new Error("Status " + resposta.status);
+                    }
+                    return resposta.json();
+                })
+                .then(function (json) {
+                    // KPI 1 — Taxa de vitória (rodapé = variação vs. mês anterior, em p.p.)
+                    document.getElementById("valor_taxa").innerHTML =
+                        formatarNumero(json.taxa_vitoria, 1) + "<span>%</span>";
+
+                    let rodapeTaxa = document.getElementById("rodape_taxa");
+                    if (json.variacao_mes != null) {
+                        rodapeTaxa.innerHTML =
+                            "<b>" + formatarVariacao(json.variacao_mes) + " p.p.</b> vs. mês anterior";
+                    } else {
+                        rodapeTaxa.textContent = "Sem histórico anterior";
+                    }
+
+                    // KPI 2 — Sequência atual (rodapé = recorde de todos os tempos)
+                    let sequencia = json.sequencia_atual || 0;
+                    document.getElementById("valor_sequencia").innerHTML =
+                        sequencia + " <span>" + (sequencia === 1 ? "vitória" : "vitórias") + "</span>";
+                    document.getElementById("rodape_sequencia").textContent =
+                        "Seu recorde é de " + (json.recorde_sequencia || 0);
+
+                    // KPI 3 — Total de partidas (rodapé = quantas neste mês)
+                    document.getElementById("valor_total").innerHTML =
+                        (json.total_partidas || 0) + " <span>no total</span>";
+                    document.getElementById("rodape_total").innerHTML =
+                        "<b>+" + (json.partidas_mes || 0) + "</b> neste mês";
+                })
+                .catch(function (erro) {
+                    console.log("Erro ao carregar as KPIs:", erro);
+                    document.getElementById("rodape_taxa").textContent = "Erro ao carregar";
+                    document.getElementById("rodape_sequencia").textContent = "Erro ao carregar";
+                    document.getElementById("rodape_total").textContent = "Erro ao carregar";
+                });
+        }
 
         function mostrarUsuario() {
             let nome = sessionStorage.getItem("NOME_USUARIO");
@@ -238,7 +285,8 @@
                         pointBackgroundColor: "white",
                         pointRadius: 4,
                         fill: true,
-                        tension: 0.4
+                        tension: 0.4,
+                        spanGaps: true
                     }]
                 },
                 options: {
@@ -252,10 +300,10 @@
                             border: { display: false }
                         },
                         y: {
-                            min: 50,
-                            max: 80,
+                            min: 0,
+                            max: 100,
                             ticks: {
-                                stepSize: 10,
+                                stepSize: 25,
                                 callback: function (valor) {
                                     return valor + "%";
                                 }
@@ -267,15 +315,37 @@
             });
         }
 
+        // Busca a evolução do período em /dashboard/evolucao/:id?periodo=X
         function escolherPeriodo(periodo) {
+            periodoAtual = periodo;
             destaquePeriodo(periodo);
-            document.getElementById("variacao_periodo").textContent = periodos[periodo].variacao;
 
-            if (grafico != null) {
-                grafico.data.labels = periodos[periodo].datas;
-                grafico.data.datasets[0].data = periodos[periodo].taxas;
-                grafico.update();
-            }
+            fetch(`/dashboard/evolucao/${idUsuario}?periodo=${periodo}`)
+                .then(function (resposta) {
+                    if (!resposta.ok) {
+                        throw new Error("Status " + resposta.status);
+                    }
+                    return resposta.json();
+                })
+                .then(function (json) {
+                    document.getElementById("valor_periodo").textContent =
+                        json.taxa_periodo == null ? "—" : formatarNumero(json.taxa_periodo, 1) + "%";
+
+                    let variacao = formatarVariacao(json.variacao_periodo);
+                    document.getElementById("variacao_periodo").textContent =
+                        variacao == null ? "sem base" : variacao + " p.p.";
+
+                    if (grafico != null) {
+                        grafico.data.labels = json.labels;
+                        grafico.data.datasets[0].data = json.taxas;
+                        grafico.update();
+                    }
+                })
+                .catch(function (erro) {
+                    console.log("Erro ao carregar a evolução:", erro);
+                    document.getElementById("valor_periodo").textContent = "—";
+                    document.getElementById("variacao_periodo").textContent = "erro";
+                });
         }
 
         function destaquePeriodo(periodo) {
@@ -288,7 +358,25 @@
 
         mostrarUsuario();
         criarGrafico();
+        carregarKpis();
         escolherPeriodo("30d");
+
+        // Atualiza sozinha quando a aba volta a ter foco (ex.: depois de marcar
+        // uma vitória no placar em outra aba) — sem polling, sem servidor extra.
+        function atualizarDashboard() {
+            carregarKpis();
+            escolherPeriodo(periodoAtual);
+        }
+
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) {
+                atualizarDashboard();
+            }
+        });
+
+        window.addEventListener("focus", function () {
+            atualizarDashboard();
+        });
     </script>
 </body>
 </html>

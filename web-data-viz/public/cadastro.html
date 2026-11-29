@@ -77,6 +77,11 @@
   </main>
 
     <script>
+        // Já logado: em vez de login/cadastro, vai direto pra dashboard
+        if (sessionStorage.ID_USUARIO != null && sessionStorage.ID_USUARIO != "") {
+            window.location = "./dashboard/dashboard.html";
+        }
+
         // Mostra ou esconde a mensagem de retorno da API
         function mostrarMensagem(texto, cor) {
             var msg = document.getElementById("msg_erro");

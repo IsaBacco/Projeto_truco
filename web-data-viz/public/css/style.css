@@ -126,6 +126,16 @@ header{
     border-radius: 2pc;
 }
 
+/* Botão que aparece no header quando o usuário está logado */
+#dashboard{
+    background-color: var(--vermelho);
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 0.8pc;
+    border-radius: 2pc;
+}
+
 
 
 

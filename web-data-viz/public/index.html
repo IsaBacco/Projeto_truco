@@ -30,6 +30,7 @@
         <div id="botao">
             <a id="login" href="./login.html">Login</a>
             <a id='cadastrase'href="./cadastro.html">Criar conta</a>
+            <a id="dashboard" href="./dashboard/dashboard.html" style="display:none;">Dashboard</a>
 
         </div>
 
@@ -359,6 +360,48 @@
         let travado = false;
         let botoesValendo = { 1: "btn_val_1", 3: "btn_val_3", 6: "btn_val_6", 9: "btn_val_9", 12: "doze" };
 
+        // Menu do header: logado = só Dashboard; deslogado = Login + Criar conta
+        function atualizarMenu() {
+            let logado = sessionStorage.ID_USUARIO != null && sessionStorage.ID_USUARIO != "";
+            document.getElementById("login").style.display = logado ? "none" : "";
+            document.getElementById("cadastrase").style.display = logado ? "none" : "";
+            document.getElementById("dashboard").style.display = logado ? "" : "none";
+        }
+
+        // Envia o resultado pro banco — só registra se o usuário estiver logado.
+        // Fora da sessão o placar continua funcionando, mas nada é gravado.
+        function registrarPartidaNoBanco() {
+            let idUsuario = sessionStorage.ID_USUARIO;
+            if (idUsuario == null || idUsuario == "") {
+                console.log("Partida não registrada: usuário não está logado.");
+                return;
+            }
+
+            let nome1 = document.getElementById("nome_time1").value.trim() || "EQUIPE 01";
+            let nome2 = document.getElementById("nome_time2").value.trim() || "EQUIPE 02";
+
+            fetch("/partidas/registrar", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    idUsuario: idUsuario,
+                    nomeTime1: nome1,
+                    nomeTime2: nome2,
+                    pontosTime1: ponto1,
+                    pontosTime2: ponto2
+                })
+            }).then(function (resposta) {
+                if (!resposta.ok) {
+                    throw new Error("Status " + resposta.status);
+                }
+                return resposta.json();
+            }).then(function (json) {
+                console.log("Partida registrada na dashboard:", json);
+            }).catch(function (erro) {
+                console.log("Erro ao registrar a partida:", erro);
+            });
+        }
+
         function escolherValendo(valor) {
             if (travado == false) {
                 valendo = valor;
@@ -444,6 +487,9 @@
             banner.textContent = "VITÓRIA DE " + nome + "! A QUEDA TERMINOU EM 12 PONTOS.";
             banner.style.display = "block";
             document.getElementById("placar_placar").style.marginTop = "0.1";
+
+            // Alguém chegou a 12: registra a partida (se estiver logado)
+            registrarPartidaNoBanco();
         }
 
         function reiniciarPartida() {
@@ -460,4 +506,5 @@
         }
 
         destaqueValendo();
+        atualizarMenu();
     </script>

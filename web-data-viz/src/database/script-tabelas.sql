@@ -12,9 +12,9 @@ create table Usuario (
 create table Grupo (
     idGrupo    int primary key auto_increment,
     nome       varchar(100)  not null,
-    modalidade varchar(5)not null,
+    modalidade varchar(10) not null,
     criadoEm   datetime not null default current_timestamp,
-    check (modalidade in ('Solo','Dupla', 'Trio'))
+    check (modalidade in ('Solo','Dupla', 'Trio', 'indefinida'))
 );
 
 create table GrupoIntegrante (
