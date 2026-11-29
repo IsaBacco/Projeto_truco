@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/icon/favicon2.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/dashboards.css">
+    <script src="../js/sessao.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <title>Nsoqc | Dashboard</title>
+</head>
+<body>
+
+    <header>
+        <div id="logoNome">
+            <h2>Nsoqc</h2>
+        </div>
+
+        <nav id="navbar">
+            <a class="ativo" href="#">Visão geral</a>
+            <a href="#">Histórico</a>
+            <a href="#">Times</a>
+        </nav>
+
+        <div id="usuario">
+            <p id="avatar">RM</p>
+            <p id="b_usuario">Rafa Mendes</p>
+            <button id="btn_sair" onclick="limparSessao()">Sair</button>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="inicio">
+            <div id="titulo_painel">
+                <p id="p_painel">PAINEL DO JOGADOR</p>
+                <p class="p_descricao">A mesa está quente. Veja como foi seu desempenho.</p>
+            </div>
+
+            <a id="nova_partida" href="../index.html#placar">Nova partida</a>
+        </section>
+
+
+        <section id="resumo">
+
+            <div class="cards_resumo" id="card_taxa">
+                <p class="resumo_nome">Taxa de vitória</p>
+                <h1 class="resumo_valor">71<span>%</span></h1>
+                <p class="resumo_rodape"><b>+5,4%</b> vs. mês anterior</p>
+            </div>
+
+            <div class="cards_resumo">
+                <p class="resumo_nome">Sequência atual</p>
+                <h1 class="resumo_valor">6 <span>vitórias</span></h1>
+                <p class="resumo_rodape">Seu recorde é de 9</p>
+            </div>
+
+            <div class="cards_resumo">
+                <p class="resumo_nome">Total de partidas</p>
+                <h1 class="resumo_valor">148 <span>no total</span></h1>
+                <p class="resumo_rodape"><b>+12</b> neste mês</p>
+
+                <div id="barras">
+                    <div id="barra1"></div>
+                    <div id="barra2"></div>
+                    <div id="barra3"></div>
+                    <div id="barra4"></div>
+                    <div id="barra5"></div>
+                    <div id="barra6" class="barra_vermelha"></div>
+                    <div id="barra7" class="barra_vermelha"></div>
+                    <div id="barra8" class="barra_vermelha"></div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section id="paineis">
+
+            <div class="painel" id="desempenho">
+
+                <div class="painel_titulo">
+                    <div>
+                        <p class="painel_tag">DESEMPENHO</p>
+                        <h2>Evolução de vitórias</h2>
+                    </div>
+
+                    <div id="filtros">
+                        <button id="btn_7d" onclick="escolherPeriodo('7d')">7D</button>
+                        <button id="btn_30d" onclick="escolherPeriodo('30d')">30D</button>
+                        <button id="btn_3m" onclick="escolherPeriodo('3m')">3M</button>
+                        <button id="btn_1a" onclick="escolherPeriodo('1a')">1A</button>
+                    </div>
+                </div>
+
+                <div id="grafico_valor">
+                    <h1 id="valor_periodo">71%</h1>
+                    <p><b id="variacao_periodo">+5,4%</b> no período</p>
+                </div>
+
+                <div id="grafico">
+                    <canvas id="grafico_vitorias"></canvas>
+                </div>
+            </div>
+
+
+            <div class="painel" id="formacoes">
+
+                <div class="painel_titulo">
+                    <div>
+                        <p class="painel_tag">FORMAÇÕES</p>
+                        <h2>Vitórias por time</h2>
+                    </div>
+                    <p id="pontinhos">•••</p>
+                </div>
+
+                <div class="time">
+                    <div class="time_info">
+                        <h4>Rafa Mendes</h4>
+                        <p>Solo · Você</p>
+                    </div>
+                    <div class="barra_fundo">
+                        <div class="barra_cheia" id="progresso_solo"></div>
+                    </div>
+                    <div class="time_placar">
+                        <h3>71%</h3>
+                        <p>42 V / 17 D</p>
+                    </div>
+                </div>
+
+                <div class="time">
+                    <div class="time_info">
+                        <h4>Os Vira-Mesas</h4>
+                        <p>Rafa Mendes + Bia Costa</p>
+                    </div>
+                    <div class="barra_fundo">
+                        <div class="barra_cheia" id="progresso_vira"></div>
+                    </div>
+                    <div class="time_placar">
+                        <h3>82%</h3>
+                        <p>32 V / 7 D</p>
+                    </div>
+                </div>
+
+                <div class="time">
+                    <div class="time_info">
+                        <h4>Zap na Mesa</h4>
+                        <p>Rafa Mendes + Caio Alves</p>
+                    </div>
+                    <div class="barra_fundo">
+                        <div class="barra_cheia" id="progresso_zap"></div>
+                    </div>
+                    <div class="time_placar">
+                        <h3>68%</h3>
+                        <p>19 V / 9 D</p>
+                    </div>
+                </div>
+
+                <div class="time">
+                    <div class="time_info">
+                        <h4>Naipe Vermelho</h4>
+                        <p>Rafa Mendes, Bia Costa, Caio Alves + Léo Martins</p>
+                    </div>
+                    <div class="barra_fundo">
+                        <div class="barra_cheia" id="progresso_naipe"></div>
+                    </div>
+                    <div class="time_placar">
+                        <h3>64%</h3>
+                        <p>14 V / 8 D</p>
+                    </div>
+                </div>
+
+                <div id="parceria">
+                    <p id="parceria_icone">↗</p>
+                    <p><b>Sua melhor parceria:</b> com Bia, sua taxa de vitória sobe 11 pontos percentuais.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+    
+        let periodos = {
+            "7d": {
+                datas: ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Hoje"],
+                taxas: [66, 67, 65, 68, 69, 70, 71],
+                variacao: "+5,0%"
+            },
+            "30d": {
+                datas: ["01 mai", "08 mai", "15 mai", "22 mai", "26 mai", "Hoje"],
+                taxas: [52, 60, 58, 68, 66, 71],
+                variacao: "+5,4%"
+            },
+            "3m": {
+                datas: ["Mar", "Abr", "Mai", "Hoje"],
+                taxas: [58, 63, 66, 71],
+                variacao: "+13,0%"
+            },
+            "1a": {
+                datas: ["Jun", "Ago", "Out", "Dez", "Fev", "Abr", "Hoje"],
+                taxas: [51, 55, 54, 60, 63, 66, 71],
+                variacao: "+20,0%"
+            }
+        };
+
+        let grafico = null;
+
+        function mostrarUsuario() {
+            let nome = sessionStorage.getItem("NOME_USUARIO");
+            if (nome != null && nome.trim() != "") {
+                let partes = nome.trim().split(" ");
+                let iniciais = partes[0][0];
+                if (partes.length > 1) {
+                    iniciais = iniciais + partes[partes.length - 1][0];
+                }
+                document.getElementById("b_usuario").textContent = nome;
+                document.getElementById("avatar").textContent = iniciais.toUpperCase();
+            }
+        }
+
+        function criarGrafico() {
+            grafico = new Chart(document.getElementById("grafico_vitorias"), {
+                type: "line",
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: "Taxa de vitória",
+                        data: [],
+                        borderColor: "#d11f36",
+                        backgroundColor: "rgba(209, 31, 54, 0.12)",
+                        borderWidth: 2,
+                        pointBackgroundColor: "white",
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            border: { display: false }
+                        },
+                        y: {
+                            min: 50,
+                            max: 80,
+                            ticks: {
+                                stepSize: 10,
+                                callback: function (valor) {
+                                    return valor + "%";
+                                }
+                            },
+                            border: { display: false, dash: [4, 4] }
+                        }
+                    }
+                }
+            });
+        }
+
+        function escolherPeriodo(periodo) {
+            destaquePeriodo(periodo);
+            document.getElementById("variacao_periodo").textContent = periodos[periodo].variacao;
+
+            if (grafico != null) {
+                grafico.data.labels = periodos[periodo].datas;
+                grafico.data.datasets[0].data = periodos[periodo].taxas;
+                grafico.update();
+            }
+        }
+
+        function destaquePeriodo(periodo) {
+            let ids = ["btn_7d", "btn_30d", "btn_3m", "btn_1a"];
+            for (let i = 0; i < ids.length; i = i + 1) {
+                document.getElementById(ids[i]).classList.remove("filtro_ativo");
+            }
+            document.getElementById("btn_" + periodo).classList.add("filtro_ativo");
+        }
+
+        mostrarUsuario();
+        criarGrafico();
+        escolherPeriodo("30d");
+    </script>
+</body>
+</html>
