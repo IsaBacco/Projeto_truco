@@ -22,11 +22,11 @@
 
 body{
     display: grid;
-    grid-template-columns: 0.2fr 2fr 0.2fr;
+    grid-template-columns: 0.1fr 2fr 0.1fr;
     grid-template-rows: auto;
     align-content: start;
     min-height: 100vh;
-    padding-top: 5pc;
+    padding-left: 15pc; 
     background-color: var(--fundo);
     color: var(--preto);
     font-family: var(--font-sub);
@@ -39,31 +39,41 @@ button{
 
 header{
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1pc;
-    height: 5pc;
-    padding: 0 3.5pc;
+    flex-direction: column;
+    gap: 3pc;
+    width: 15pc;
+    padding: 2pc 1.2pc;
     position: fixed;
     top: 0;
     left: 0;
-    right: 0;
+    bottom: 0;
     z-index: 100;
+    overflow-y: auto;
+    scrollbar-width: none; 
     background: linear-gradient(180deg, var(--vermelho_claro), var(--vermelho_escuro));
     color: white;
 }
 
+header::-webkit-scrollbar{
+    display: none;
+}
+
+#logoNome{
+    padding: 0 1pc;
+    letter-spacing: 0.1pc;
+}
+
 #navbar{
     display: flex;
-    align-items: center;
-    gap: 1pc;
+    flex-direction: column;
+    gap: 0.5pc;
 }
 
 #navbar a{
     color: rgba(255, 255, 255, 0.8);
     font-weight: bold;
     font-size: 0.85pc;
-    padding: 0.7pc 1pc;
+    padding: 0.9pc 1pc;
     border-radius: 0.7pc;
     transition: background-color 0.3s ease;
 }
@@ -81,11 +91,19 @@ header{
 #usuario{
     display: flex;
     align-items: center;
-    gap: 1pc;
-    padding-left: 1pc;
-    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    flex-wrap: wrap;
+    gap: 0.8pc;
+    margin-top: auto; 
+    padding-top: 1.2pc;
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
     font-size: 0.85pc;
     font-weight: bold;
+}
+
+#b_usuario{
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 #avatar{
@@ -100,11 +118,12 @@ header{
 }
 
 #btn_sair{
+    width: 100%;
     background-color: transparent;
     border: 1px solid rgba(255, 255, 255, 0.5);
     color: white;
     font-weight: bold;
-    padding: 0.4pc 0.9pc;
+    padding: 0.6pc;
     border-radius: 2pc;
 }
 
@@ -113,7 +132,7 @@ main{
     display: flex;
     flex-direction: column;
     gap: 1pc;
-    padding: 1.2pc 0 3pc 0;
+    padding: 2pc 0 3pc 0;
 }
 
 #inicio{
@@ -147,8 +166,7 @@ main{
 }
 
 
-
-
+/* cards do resumo */
 
 #resumo{
     display: grid;
@@ -182,22 +200,23 @@ main{
 .resumo_nome{
     color: var(--cor_subTitulo);
     font-weight: bold;
-    font-size: 0.8pc;
+    font-size: 1.05pc;
 }
 
 .resumo_valor{
-    font-size: 2.5pc;
+    font-size: 3.2pc;
     font-weight: 800;
 }
 
 .resumo_valor span{
+    white-space: nowrap;
     color: var(--cor_subTitulo);
-    font-size: 0.85pc;
+    font-size: 1.1pc;
 }
 
 .resumo_rodape{
     color: var(--cor_subTitulo);
-    font-size: 0.75pc;
+    font-size: 0.95pc;
 }
 
 .resumo_rodape b{
@@ -213,7 +232,7 @@ main{
 
 #card_taxa .resumo_valor span{
     color: rgba(255, 255, 255, 0.6);
-    font-size: 1.5pc;
+    font-size: 2pc;
 }
 
 #barras{
@@ -359,18 +378,10 @@ main{
     background: linear-gradient(90deg, #ed7d8c, var(--vermelho));
 }
 
-#progresso_solo{ 
-  width: 71%; 
-}
-#progresso_vira{ 
-  width: 82%; 
-}
-#progresso_zap{ 
-  width: 68%;
- }
-#progresso_naipe{
-   width: 64%; 
-  }
+#progresso_solo{ width: 71%; }
+#progresso_vira{ width: 82%; }
+#progresso_zap{ width: 68%; }
+#progresso_naipe{ width: 64%; }
 
 #parceria{
     display: flex;
@@ -393,5 +404,3 @@ main{
     font-size: 1.3pc;
     font-weight: bold;
 }
-
-
