@@ -76,7 +76,7 @@
 
                 <div class="card" id="borda_direita"> 
 
-                    <img id="nipe_coracao" src="./assets/coracao.png" alt="">
+                    <!-- <img id="nipe_coracao" src="./assets/coracao.png" alt=""> -->
                     <p class="dupla">EQUIPE 01</p>
                     <input  id="nome_time1" type="text" value="CLAN TEPES">
                     <!-- <h1 class="nome_equipe">CLAN TEPES</h1> -->
@@ -108,7 +108,7 @@
 
 
                 <div class="card" id="borda_esquerda">
-                    <img id="nipe_espada" src="./assets/espadas.png" alt="">
+                    <!-- <img id="nipe_espada" src="./assets/espadas.png" alt=""> -->
                     <p class="dupla">EQUIPE 01</p>
                     <input  id="nome_time2" type="text" value="R||M">
                     <h1 class="ponto" id="ponto_time2">0</h1>
@@ -121,131 +121,217 @@
             </div>
 
         </section>
-        
-<!-- 
-        <section id="raking">
-
-            <div id="ranking_titulo">
-                <p>TEMPORADA DE 2025</p>
-                <h1>REIS DO TRUCO</h1>
-            </div>
-
-            <div id="aparecer_ranking"> 
-
-                <img src="" alt="">
-
-                <div id="raking_cards">
-                    <h2>QUER APARECER NO RANKING?</h2>
-                    <p>Apenas jogadores cadastrados podem registrar partidas e disputar posições.</p>
-                </div>
-
-                <div>
-                    <button id="rk_entrar">Entrar</button>
-                    <button id="rk_criar">Criar Conta</button>
-                </div>
-            </div>
-
-            <table>
-
-                <tr>
-                    <th>POS.</th>
-                    <th>DUPLA</th>
-                    <th>PARTIDAS</th>
-                    <th>VITORIA</th>
-                </tr>
-                <tr>
-                    <th>1</th>
-                    <th>TEPES</th>
-                    <th>30</th>
-                    <th>20</th>
-                </tr>
-
-            </table>
-        </section> -->
-
 
         <section id="comoJogar">
 
             <div id="titulo_jogar">
 
-                <p id="p_jogar">TRUCO PAULISTA</p>
-                <h1>COMO FUNCIONA<br> O JOGO</h1>
-                <p class="p_descricao">Duas duplas, três cartas para cada jogador e muita leitura de mesa. <br>Entenda o básico antes de chamar o primeiro truco.</p>
+                <p id="p_jogar"> MANUAL DA MESA</p>
+                <h1>Como Jogar Truco</h1>
+                <p class="p_descricao">Jogado geralmente em duplas (2x2) com baralho limpo (40 cartas, sem 8, 9, 10 e curingas). O objetivo é simples: ser a primeira dupla a somar <b>12 tentos</b>.</p>
             </div>
 
             <div id="cards_jogar">
 
-                <div class="cards_como" id="card_lt">
-                    <p class="passo">PASSO 1</p>
-                    <h2>DISTRIBUA AS CARTAS</h2>
-                    <p class="p_descricao">Cada jogador recebe três cartas. Vire uma carta do baralho para definir a manilha da rodada.</p>
+                <div class="cards_como">
+                    <p class="passo">1</p>
+                    <h3>Distribuição e a "Vira"</h3>
+                    <p class="como_descricao">Cada jogador recebe <b>3 cartas</b>. Em seguida, o carteador vira uma carta no centro da mesa: essa é a <b>"Vira"</b>, que define quais serão as cartas mais fortes (Manilhas) daquela rodada.</p>
                 </div>
-                <div class="cards_como" id="card_rt">
-                    <p class="passo">PASSO 1</p>
-                    <h2>DISTRIBUA AS CARTAS</h2>
-                    <p class="p_descricao">Cada jogador recebe três cartas. Vire uma carta do baralho para definir a manilha da rodada.</p>
+                <div class="cards_como">
+                    <p class="passo passo_vermelho">2</p>
+                    <h3>Melhor de 3 Rodadas</h3>
+                    <p class="como_descricao">Uma "mão" é disputada em até 3 rodadas (vasas). Quem jogar a carta mais forte vence a rodada. A dupla que vencer <b>2 rodadas</b> leva os tentos da mão.</p>
                 </div>
-                <div class="cards_como" id="card_lb">
-                    <p class="passo">PASSO 1</p>
-                    <h2>DISTRIBUA AS CARTAS</h2>
-                    <p class="p_descricao">Cada jogador recebe três cartas. Vire uma carta do baralho para definir a manilha da rodada.</p>
-                </div>
-                <div class="cards_como" id="card_rb">
-                    <p class="passo">PASSO 1</p>
-                    <h2>DISTRIBUA AS CARTAS</h2>
-                    <p class="p_descricao">Cada jogador recebe três cartas. Vire uma carta do baralho para definir a manilha da rodada.</p>
+                <div class="cards_como">
+                    <p class="passo">3</p>
+                    <h3>Blefe e Apostas</h3>
+                    <p class="como_descricao">A mão começa valendo <b>1 tento</b>. Na sua vez, qualquer jogador pode pedir <b>Truco</b> para aumentar a aposta para 3 pontos. O adversário pode aceitar, correr ou aumentar para 6, 9 e 12!</p>
                 </div>
 
             </div>
 
-            <div id="nipes">
-                <div id="order_nipes">
-                    <p>Ordem das manilhas</p>
-                    <h1>Paus > Copas > Espadas > Ouros</h1>
+        </section>
+
+
+        <section id="manilhas">
+
+            <div id="manilhas_caixa">
+
+                <p id="manilhas_tag">CARTAS SUPREMAS</p>
+                <h1>As 4 Manilhas (Ordem de Naipe)</h1>
+                <p id="manilhas_descricao">No Truco Paulista, as manilhas são sempre as 4 cartas imediatamente superiores à <b>Vira</b> (Ex: se virou <b>7</b>, as manilhas são as <span>Damas (Q)</span>; se virou <b>3</b>, as manilhas são os <span>4</span>). O desempate entre elas segue a ordem abaixo:</p>
+
+                <div id="lista_manilhas">
+
+                    <div class="cards_manilha manilha_forte">
+                        <p class="manilha_posicao">1º MAIS FORTE</p>
+                        <img class="img_manilha" src="" alt="4 de paus">
+                        <h3>ZAPE</h3>
+                        <p class="manilha_naipe">Naipe de Paus</p>
+                    </div>
+                    <div class="cards_manilha">
+                        <p class="manilha_posicao">2º LUGAR</p>
+                        <img class="img_manilha" src="" alt="7 de copas">
+                        <h3 class="texto_vermelho">COPAS</h3>
+                        <p class="manilha_naipe">Escopeta / Copeta</p>
+                    </div>
+                    <div class="cards_manilha">
+                        <p class="manilha_posicao">3º LUGAR</p>
+                        <img class="img_manilha" src="" alt="Ás de espadas">
+                        <h3>ESPADILHA</h3>
+                        <p class="manilha_naipe">Naipe de Espadas</p>
+                    </div>
+                    <div class="cards_manilha">
+                        <p class="manilha_posicao">4º LUGAR</p>
+                        <img class="img_manilha" src="" alt="7 de ouros">
+                        <h3 class="texto_vermelho">PICA-FUMO</h3>
+                        <p class="manilha_naipe">Naipe de Ouros</p>
+                    </div>
+
                 </div>
 
-                <p>A manilha é sempre a carta seguinte à vira. Entre as manilhas,<br> o naipe define qual é a mais forte.</p>
+                <p id="manilhas_nota">*Nota: No Truco Mineiro, as manilhas são fixas (4&clubs;, 7&hearts;, A&spades;, 7&diams;) independentemente da vira.</p>
             </div>
 
+        </section>
 
+
+        <section id="cartas_comuns">
+
+            <div id="titulo_comuns">
+                <div>
+                    <h2>Ordem das Cartas Comuns</h2>
+                    <p>Da mais forte (esquerda) para a mais fraca (direita), ignorando as manilhas da rodada.</p>
+                </div>
+                <p id="comuns_tag">3 VENCE TUDO (EXCETO MANILHA)</p>
+            </div>
+
+            <div id="lista_comuns">
+
+                <div class="cards_comuns comum_forte">
+                    <img class="img_comum" src="" alt="3 de espadas">
+                    <p>1ª</p>
+                </div>
+                <div class="cards_comuns">
+                    <img class="img_comum" src="" alt="2 de copas">
+                    <p>2ª</p>
+                </div>
+                <div class="cards_comuns">
+                    <img class="img_comum" src="" alt="Ás de paus">
+                    <p>3ª</p>
+                </div>
+                <div class="cards_comuns">
+                    <img class="img_comum" src="" alt="K de ouros">
+                    <p>4ª</p>
+                </div>
+                <div class="cards_comuns">
+                    <img class="img_comum" src="" alt="J de espadas">
+                    <p>5ª</p>
+                </div>
+                <div class="cards_comuns">
+                    <img class="img_comum" src="" alt="Q de copas">
+                    <p>6ª</p>
+                </div>
+                <div class="cards_comuns">
+                    <img class="img_comum" src="" alt="7 de paus">
+                    <p>7ª</p>
+                </div>
+                <div class="cards_comuns">
+                    <img class="img_comum" src="" alt="6 de ouros">
+                    <p>8ª</p>
+                </div>
+                <div class="cards_comuns">
+                    <img class="img_comum" src="" alt="5 de espadas">
+                    <p>9ª</p>
+                </div>
+                <div class="cards_comuns comum_fraca">
+                    <img class="img_comum" src="" alt="4 de ouros">
+                    <p>10ª</p>
+                </div>
+
+            </div>
+
+            <div id="apostas_regras">
+
+                <div id="apostas">
+                    <h2>Escala de Apostas (Os Gritos)</h2>
+
+                    <div id="lista_gritos">
+                        <div class="cards_gritos">
+                            <h2 class="texto_vermelho">3</h2>
+                            <h4>TRUCO</h4>
+                            <p>Correr dá 1 pt</p>
+                        </div>
+                        <div class="cards_gritos">
+                            <h2>6</h2>
+                            <h4>SEIS</h4>
+                            <p>Correr dá 3 pts</p>
+                        </div>
+                        <div class="cards_gritos">
+                            <h2 class="texto_vermelho">9</h2>
+                            <h4>NOVE</h4>
+                            <p>Correr dá 6 pts</p>
+                        </div>
+                        <div class="cards_gritos">
+                            <h2>12</h2>
+                            <h4>DOZE</h4>
+                            <p>Correr dá 9 pts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="maos_especiais">
+
+                    <div id="mao_onze">
+                        <h3> Mão de 11</h3>
+                        <p>Quando uma dupla chega a 11 pontos, ela pode olhar as cartas do parceiro antes de decidir se joga (valendo 3 pontos) ou corre (dando 1 ponto ao adversário). <b>Ninguém pode pedir Truco!</b></p>
+                    </div>
+
+                    <div id="mao_ferro">
+                        <h3>Mão de Ferro (11 x 11)</h3>
+                        <p>Empate dramático em 11 pontos! Todos jogam <b>no escuro</b> (sem olhar as próprias cartas, apenas virando na mesa). Quem vencer a mão ganha a partida.</p>
+                    </div>
+
+                </div>
+            </div>
 
         </section>
 
 
         <section id="dicas">
 
-            <div id="titulo_dicas">
-                <p>JOGUE MELHOR</p>
-                <h1>DICAS DE QUEM SABE</h1>
-            </div>
-
-
             <div id="cards_dicas">
 
                 <div class="cards_dicas">
-                    <div class="cards_titulos">
-                        <p class="dicas_tag">ESTRATÉGIA</p>
-                        <h1 class="numero">01</h1>
+                    <p class="dicas_icone icone_claro">&spades;</p>
+                    <div>
+                        <h3>A Importância da Primeira Rodada</h3>
+                        <p class="dicas_descricao">Vencer a 1ª rodada ("fazer a primeira") é crucial: se a 2ª ou 3ª rodada empatar ("melar"), vence quem levou a primeira! Sempre que tiver um 3 ou manilha média, considere garantir a primeira vasa.</p>
                     </div>
-                    <h1>Não entregue seu jogo</h1>
-                    <p class="dicas_descricao">Alterne o ritmo das jogadas e evite reagir imediatamente ao receber uma carta forte.</p>
                 </div>
                 <div class="cards_dicas">
-                    <div class="cards_titulos">
-                        <p class="dicas_tag">ESTRATÉGIA</p>
-                        <h1 class="numero">01</h1>
+                    <p class="dicas_icone icone_escuro">&hearts;</p>
+                    <div>
+                        <h3>Jogando no "Pé" vs na "Mão"</h3>
+                        <p class="dicas_descricao">O <b>"Pé"</b> (último a jogar na rodada) tem a vantagem da informação: ele vê todas as cartas na mesa antes de decidir se mata a carta do oponente ou economiza sua manilha.</p>
                     </div>
-                    <h1>Não entregue seu jogo</h1>
-                    <p class="dicas_descricao">Alterne o ritmo das jogadas e evite reagir imediatamente ao receber uma carta forte.</p>
                 </div>
                 <div class="cards_dicas">
-                    <div class="cards_titulos">
-                        <p class="dicas_tag">ESTRATÉGIA</p>
-                        <h1 class="numero">01</h1>
+                    <p class="dicas_icone icone_escuro">&diams;</p>
+                    <div>
+                        <h3>A Arte do Blefe (Facão)</h3>
+                        <p class="dicas_descricao">Não blefe o tempo todo, senão seus gritos perdem credibilidade. O melhor momento para trucar com cartas fracas é quando você fez a primeira rodada e o adversário hesita na segunda.</p>
                     </div>
-                    <h1>Não entregue seu jogo</h1>
-                    <p class="dicas_descricao">Alterne o ritmo das jogadas e evite reagir imediatamente ao receber uma carta forte.</p>
                 </div>
+                <div class="cards_dicas">
+                    <p class="dicas_icone icone_claro">&clubs;</p>
+                    <div>
+                        <h3>Gestão da Mão de 11</h3>
+                        <p class="dicas_descricao">Com 11 pontos, lembre-se que correr custa apenas 1 tento, mas perder jogando entrega 3 pontos de bandeja ao adversário. Só aceite jogar se tiver pelo menos uma manilha alta ou dois 3 garantidos.</p>
+                    </div>
+                </div>
+
             </div>
         </section>
     </main>
@@ -263,6 +349,8 @@
         </div>
 
     </footer>
+</body>
+</html>
 
     <script>
         let valendo = 1;
@@ -373,5 +461,3 @@
 
         destaqueValendo();
     </script>
-</body>
-</html>

@@ -485,164 +485,380 @@ main{
 
 
 
-#comoJogar{
-    background-color: #ded6c5;
+#comoJogar, #manilhas, #cartas_comuns, #dicas{
     grid-column: 1/4;
     display: grid;
     grid-template-columns: 0.2fr 2fr 0.2fr;
-    grid-template-rows: auto; 
+    grid-template-rows: auto;
+    font-family: var(--font-regras);
+    color: var(--preto_regras);
+    scroll-margin-top: 5pc;
 }
 
-#titulo_jogar {
-    margin-bottom: 5pc;
+.texto_vermelho{
+    color: var(--vermelho_regras);
+}
+
+
+#comoJogar{
+    padding: 4pc 0;
+}
+
+#titulo_jogar{
     grid-column: 2;
-    padding-top: 4pc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8pc;
+    text-align: center;
+    margin-bottom: 3pc;
 }
 #titulo_jogar h1{
-    font-size: 4pc;
+    font-size: 2.5pc;
+    font-weight: 900;
+
 }
 #p_jogar{
-    color: var(--vermelho);
-    font-weight: bold;
+    color: var(--vermelho_regras);
+    font-weight: 800;
+    font-size: 0.8pc;
 }
 .p_descricao{
-    color: var(--cor_subTitulo);
-    margin-top: 0.7pc;
+    color: var(--cinza_texto);
+    font-size: 1.1pc;
+    line-height: 1.6;
+    max-width: 36pc;
 }
-
+.p_descricao b{
+    color: var(--preto_regras);
+}
 
 #cards_jogar{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
     grid-column: 2;
-    background-color: white;
-    border-radius: 2pc;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1.5pc;
 }
 .cards_como{
-
-    padding: 4pc 2.5pc;
+    background-color: var(--fundo_claro);
+    border: 1px solid var(--borda_clara);
+    border-radius: 1pc;
+    padding: 1.5pc;
     display: flex;
     flex-direction: column;
     gap: 1pc;
 }
-#card_lt{
-    border: 2px solid var(--cor_subTitulo);
-    border-top-left-radius: 2pc;
-}
-#card_lb{
-    border: 2px solid  var(--cor_subTitulo);
-    border-top: none;
-    border-bottom-left-radius: 2pc;
-    
-}
-
-#card_rt{
-    border: 2px solid var(--cor_subTitulo);
-    border-left: none;
-    border-top-right-radius: 2pc;
-}
-#card_rb{
-    border: 2px solid  var(--cor_subTitulo);
-    border-top: none;
-    border-left: none;
-    border-bottom-right-radius: 2pc;
-}
 .passo{
-    color: var(--vermelho);
-    font-weight: bold;
-}
-
-#nipes{
-    background-color: var(--vermelho);
-    margin: 2pc 0;
-    padding: 2pc;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    border-radius: 1pc;
+    justify-content: center;
+    width: 2.4pc;
+    height: 2.4pc;
+    border-radius: 0.7pc;
+    background-color: var(--preto_regras);
+    color: white;
+    font-weight: 800;
+}
+.passo_vermelho{
+    background-color: var(--vermelho_regras);
+}
+.cards_como h3{
+    font-size: 1.1pc;
+    font-weight: 800;
+}
+.como_descricao{
+    color: var(--cinza_texto);
+    font-size: 0.9pc;
+    line-height: 1.6;
+}
+
+
+
+#manilhas_caixa{
     grid-column: 2;
+    background-color: var(--preto_regras);
+    color: white;
+    border-radius: 1.5pc;
+    padding: 2.5pc;
+    box-shadow: 0 0.6pc 1.2pc rgba(0, 0, 0, 0.15);
 }
-#nipes p{
-    color: var(--cor_subTitulo);
+#manilhas_tag{
+    display: inline-block;
+    /* width: 8pc; */
+    background-color: var(--vermelho_regras);
+    border-radius: 2pc;
+    padding: 0.3pc 0.8pc;
+    font-size: 0.75pc;
+    font-weight: 800;
 }
-
-#order_nipes p{
-    font-weight: bold;
-    color: var(--cor_subTitulo);
+#manilhas_caixa h1{
+    font-size: 1.9pc;
+    font-weight: 900;
+    margin: 1pc 0 0.4pc 0;
 }
-
-#order_nipes h1{
+#manilhas_descricao{
+    color: #a8a8a8;
+    line-height: 1.5;
+    max-width: 42pc;
+}
+#manilhas_descricao b{
     color: white;
 }
+#manilhas_descricao span{
+    color: #ef4444;
+    font-weight: bold;
+}
+
+#lista_manilhas{
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5pc;
+    margin: 2.5pc 0 1pc 0;
+
+}
+.cards_manilha{
+    position: relative;
+    background-color: white;
+    color: var(--preto_regras);
+    border: 2px solid var(--borda_clara);
+    border-radius: 1pc;
+    padding: 1.2pc;
+    width: 100%;
+}
+.manilha_forte{
+    border-color: var(--vermelho_regras);
+}
+.manilha_posicao{
+    position: absolute;
+    top: -0.7pc;
+    right: 0.7pc;
+    background-color: #292929;
+    color: white;
+    border-radius: 2pc;
+    padding: 0.2pc 0.7pc;
+    font-size: 0.65pc;
+    font-weight: 800;
+}
+.manilha_forte .manilha_posicao{
+    background-color: var(--vermelho_regras);
+}
+
+.img_manilha{
+    display: block;
+    width: 100%;
+    height: 8pc;
+    object-fit: contain;
+    margin-bottom: 1pc;
+}
+.cards_manilha h3{
+    font-weight: 900;
+}
+.manilha_naipe{
+    color: #737373;
+    font-size: 0.8pc;
+    margin-top: 0.3pc;
+}
+#manilhas_nota{
+    color: #8a8a8a;
+    font-size: 0.75pc;
+}
 
 
+
+
+#cartas_comuns{
+    padding: 4pc 0;
+    row-gap: 1.5pc;
+}
+#titulo_comuns, #lista_comuns, #apostas_regras{
+    grid-column: 2;
+}
+#titulo_comuns{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1pc;
+}
+#titulo_comuns h2{
+    font-weight: 900;
+}
+#titulo_comuns div p{
+    color: var(--cinza_texto);
+    font-size: 0.9pc;
+    margin-top: 0.3pc;
+}
+#comuns_tag{
+    background-color: var(--vermelho_fundo);
+    color: var(--vermelho_regras);
+    border-radius: 0.5pc;
+    padding: 0.5pc 0.8pc;
+    font-size: 0.75pc;
+    font-weight: 800;
+}
+
+#lista_comuns{
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 0.7pc;
+}
+.cards_comuns{
+    border: 1px solid #d4d4d4;
+    border-radius: 0.7pc;
+    padding: 0.5pc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5pc;
+}
+.comum_forte{
+    border-color: var(--preto_regras);
+}
+.comum_fraca{
+    background-color: #f6f6f6;
+    border-color: var(--borda_clara);
+    opacity: 0.6;
+}
+
+.img_comum{
+    display: block;
+    width: 100%;
+    height: 6pc;
+    object-fit: contain;
+    overflow: hidden;
+    font-size: 0.65pc;
+}
+.cards_comuns p{
+    color: #8a8a8a;
+    font-size: 0.65pc;
+    font-weight: bold;
+}
+
+#apostas_regras{
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 1.5pc;
+    margin-top: 1.5pc;
+}
+#apostas{
+    background-color: var(--fundo_claro);
+    border: 1px solid var(--borda_clara);
+    border-radius: 1pc;
+    padding: 1.5pc;
+}
+#apostas h2{
+    font-size: 1.2pc;
+    font-weight: 900;
+    margin-bottom: 1pc;
+}
+
+#lista_gritos{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.7pc;
+}
+.cards_gritos{
+    background-color: white;
+    border: 1px solid var(--borda_clara);
+    border-radius: 0.8pc;
+    padding: 0.9pc 0.4pc;
+    text-align: center;
+}
+.cards_gritos h4{
+    font-size: 0.8pc;
+    font-weight: 800;
+    margin: 0.2pc 0 0.4pc 0;
+}
+.cards_gritos p{
+    color: #737373;
+    font-size: 0.7pc;
+}
+
+#maos_especiais{
+    display: flex;
+    flex-direction: column;
+    gap: 0.8pc;
+}
+#mao_onze, #mao_ferro{
+    border-radius: 0.8pc;
+    padding: 1pc;
+    font-size: 0.85pc;
+    line-height: 1.5;
+}
+#mao_onze{
+    background-color: var(--vermelho_fundo);
+    border: 1px solid #fecaca;
+    color: #57393b;
+}
+#mao_onze h3{
+    color: #b91c1c;
+}
+#mao_ferro{
+    background-color: var(--preto_regras);
+    color: #d4d4d4;
+}
+#mao_ferro h3{
+    color: #ef4444;
+}
+#mao_onze h3, #mao_ferro h3{
+    font-size: 1pc;
+    margin-bottom: 0.4pc;
+}
 
 
 
 #dicas{
-    grid-column: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    padding: 2pc 0;
+    background-color: #f8f9fa;
+    background-image: radial-gradient(#d6d9de 1px, transparent 1px);
+    /* !!!! */
+    background-size: 1.5pc 1.5pc;
 }
-#titulo_dicas{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 3pc;
-}
-#titulo_dicas p{
-    color: var(--vermelho);
-    font-weight: bold;
-}
-#titulo_dicas h1{
-    font-size: 4pc;
-}
-
 #cards_dicas{
-    display: flex;
-    gap: 2pc;
-   
-    
+    grid-column: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2pc;
 }
 .cards_dicas{
-    border: 1px solid var(--cor_subTitulo);
-    border-radius: 2pc;
-    padding: 2pc;
+    background-color: white;
+    border: 1px solid #e2e4e8;
+    border-radius: 1pc;
+    padding: 1.2pc;
     display: flex;
-    flex-direction: column;
-    gap: 1pc;
-    margin: 3pc 0;
+    align-items: flex-start;
+    gap: 0.8pc;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
-.cards_titulos{
+.dicas_icone{
     display: flex;
-    justify-content: space-between;
+    flex-shrink: 0;
     align-items: center;
-    margin-bottom: 1pc;
+    justify-content: center;
+    width: 2.5pc;
+    height: 2.5pc;
+    border-radius: 0.8pc;
+    font-size: 1.3pc;
 }
-.dicas_tag{
-    font-weight: bold;
-    background-color: var(--amarelo);
-    border-radius: 2pc;
-    padding: 0.4pc;
-    font-size: 0.8pc;
+.icone_claro{
+    background-color: var(--vermelho_fundo);
+    color: var(--vermelho_regras);
 }
-.numero{
-    color: var(--cor_subTitulo);
+.icone_escuro{
+    background-color: var(--preto_regras);
+    color: white;
+}
+.cards_dicas h3{
+    font-size: 1pc;
+    font-weight: 800;
+    margin-bottom: 0.5pc;
 }
 .dicas_descricao{
-    color: var(--cor_subTitulo);
+    color: var(--cinza_texto);
+    font-size: 0.85pc;
+    line-height: 1.6;
 }
 
-
-footer{
-    grid-column: 1/4;
-    background-color: #191a17;
-    display: grid;
-    grid-template-columns: 0.2fr 2fr 0.2fr;
-    grid-template-rows: auto; 
-
-}
 
 #footer_div{
 
