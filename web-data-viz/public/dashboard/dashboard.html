@@ -1,308 +1,292 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
-    <link rel="shortcut icon" href="../assets/icon/favicon2.ico" type="image/x-icon">
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AquaTech | Dashboards</title>
-
-    
-    <link rel="stylesheet" href="./../css/dashboards.css">
-    <link rel="stylesheet" href="./../css/estilo.css" />
+    <link rel="stylesheet" href="../css/dashboards.css">
+    <link rel="shortcut icon" href="../assets/icon/favicon2.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/dashboards.css">
     <script src="../js/sessao.js"></script>
-    <script src="./../js/alerta.js"></script>
-
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-        rel="stylesheet">
-
-    <!-- scripts do Chart.js - 2022-1 -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!--FONT AWESOME-->
-    <script src="https://kit.fontawesome.com/9f7414eb10.js" crossorigin="anonymous"></script>
+    <title>Nsoqc | Dashboard</title>
 </head>
-
-<!-- <body onload=" atualizarFeed()"> -->
-
 <body>
 
-    <div class="janela">
-        <div class="header-left">
-            <h1>AquaTech</h1>
+    <header>
+        <nav id="navbar">
+            <a class="ativo" href="#">Visão geral</a>
+            <a href="#">Histórico</a>
+            <a href="#">Times</a>
+        </nav>
 
-            <div class="hello">
-                <h3>Olá, <span id="b_usuario">usuário</span>!</h3>
-            </div>
-
-            <div class="btn-nav-white">
-                <a href="./cards.html">
-                    <h3>Aquários e Terrários</h3>
-                </a>
-            </div>
-
-            <div class="btn-nav">
-
-                <h3>Gráficos</h3>
-
-            </div>
-
-            <div class="btn-nav-white">
-                <a href="./mural.html">
-                    <h3>Mural de Avisos</h3>
-                </a>
-            </div>
-
-            <div class="btn-logout" onclick="limparSessao()">
-                <h3>Sair</h3>
-            </div>
-
+        <div id="usuario">
+            <p id="avatar">RM</p>
+            <p id="b_usuario">Rafa Mendes</p>
+            <button id="btn_sair" onclick="limparSessao()">Sair</button>
         </div>
+    </header>
 
-        <div class="dash">
-            <div id="alerta">
+    <main>
+
+        <section id="inicio">
+            <div id="titulo_painel">
+                <p id="p_painel">PAINEL DO JOGADOR</p>
+                <p class="p_descricao">A mesa está quente. Veja como foi seu desempenho.</p>
             </div>
 
-            <div class="btns-dash" id="btnAquario">
-                <!-- O gráfico é chamado de acordo com o id (fk_aquario) do banco  -->
+            <a id="nova_partida" href="../index.html#placar">Nova partida</a>
+        </section>
+
+
+        <section id="resumo">
+
+            <div class="cards_resumo" id="card_taxa">
+                <p class="resumo_nome">Taxa de vitória</p>
+                <h1 class="resumo_valor">71<span>%</span></h1>
+                <p class="resumo_rodape"><b>+5,4%</b> vs. mês anterior</p>
             </div>
-            <div id="graficos">
+
+            <div class="cards_resumo">
+                <p class="resumo_nome">Sequência atual</p>
+                <h1 class="resumo_valor">6 <span>vitórias</span></h1>
+                <p class="resumo_rodape">Seu recorde é de 9</p>
             </div>
-        </div>
-    </div>
+
+            <div class="cards_resumo">
+                <p class="resumo_nome">Total de partidas</p>
+                <h1 class="resumo_valor">148 <span>no total</span></h1>
+                <p class="resumo_rodape"><b>+12</b> neste mês</p>
+
+                <div id="barras">
+                    <div id="barra1"></div>
+                    <div id="barra2"></div>
+                    <div id="barra3"></div>
+                    <div id="barra4"></div>
+                    <div id="barra5"></div>
+                    <div id="barra6" class="barra_vermelha"></div>
+                    <div id="barra7" class="barra_vermelha"></div>
+                    <div id="barra8" class="barra_vermelha"></div>
+                </div>
+            </div>
+
+        </section>
 
 
-</body>
+        <section id="paineis">
 
-</html>
+            <div class="painel" id="desempenho">
 
-<script>
-    b_usuario.innerHTML = sessionStorage.NOME_USUARIO;
-
-    let proximaAtualizacao;
-
-    window.onload = exibirAquariosDoUsuario();
-
-    function exibirAquariosDoUsuario() {
-        var aquarios = JSON.parse(sessionStorage.AQUARIOS);
-        aquarios.forEach(item => {
-            document.getElementById("btnAquario").innerHTML += `
-            <button class="btn-chart" onclick="exibirAquario(${item.id})" id="btnAquario${item.id}">${item.descricao}</button>
-            `
-
-            document.getElementById("graficos").innerHTML += `
-                <div id="grafico${item.id}" class="display-none">
-                    <h3 class="tituloGraficos">
-                        <span id="tituloAquario${item.id}">${item.descricao}</span>
-                    </h3>
-                    <div class="graph">
-                        <canvas id="myChartCanvas${item.id}"></canvas>
+                <div class="painel_titulo">
+                    <div>
+                        <p class="painel_tag">DESEMPENHO</p>
+                        <h2>Evolução de vitórias</h2>
                     </div>
-                    <div class="label-captura">
-                        <p id="avisoCaptura${item.id}" style="color: white"></p>
+
+                    <div id="filtros">
+                        <button id="btn_7d" onclick="escolherPeriodo('7d')">7D</button>
+                        <button id="btn_30d" onclick="escolherPeriodo('30d')">30D</button>
+                        <button id="btn_3m" onclick="escolherPeriodo('3m')">3M</button>
+                        <button id="btn_1a" onclick="escolherPeriodo('1a')">1A</button>
                     </div>
                 </div>
-            `
 
-            obterDadosGrafico(item.id)
-        });
+                <div id="grafico_valor">
+                    <h1 id="valor_periodo">71%</h1>
+                    <p><b id="variacao_periodo">+5,4%</b> no período</p>
+                </div>
 
-        if (aquarios.length > 0) {
-            exibirAquario(aquarios[0].id)
-        }
-    }
+                <div id="grafico">
+                    <canvas id="grafico_vitorias"></canvas>
+                </div>
+            </div>
 
-    function alterarTitulo(idAquario) {
-        var tituloAquario = document.getElementById(`tituloAquario${idAquario}`)
-        var descricao = JSON.parse(sessionStorage.AQUARIOS).find(item => item.id == idAquario).descricao;
-        tituloAquario.innerHTML = "Últimas medidas do <span style='color: #e6005a'>" + descricao + "</span>"
-    }
 
-    function exibirAquario(idAquario) {
-        let todosOsGraficos = JSON.parse(sessionStorage.AQUARIOS);
+            <div class="painel" id="formacoes">
 
-        for (i = 0; i < todosOsGraficos.length; i++) {
-            // exibindo - ou não - o gráfico
-            if (todosOsGraficos[i].id != idAquario) {
-                let elementoAtual = document.getElementById(`grafico${todosOsGraficos[i].id}`)
-                if (elementoAtual.classList.contains("display-block")) {
-                    elementoAtual.classList.remove("display-block")
+                <div class="painel_titulo">
+                    <div>
+                        <p class="painel_tag">FORMAÇÕES</p>
+                        <h2>Vitórias por time</h2>
+                    </div>
+                    <p id="pontinhos">•••</p>
+                </div>
+
+                <div class="time">
+                    <div class="time_info">
+                        <h4>Rafa Mendes</h4>
+                        <p>Solo · Você</p>
+                    </div>
+                    <div class="barra_fundo">
+                        <div class="barra_cheia" id="progresso_solo"></div>
+                    </div>
+                    <div class="time_placar">
+                        <h3>71%</h3>
+                        <p>42 V / 17 D</p>
+                    </div>
+                </div>
+
+                <div class="time">
+                    <div class="time_info">
+                        <h4>Os Vira-Mesas</h4>
+                        <p>Rafa Mendes + Bia Costa</p>
+                    </div>
+                    <div class="barra_fundo">
+                        <div class="barra_cheia" id="progresso_vira"></div>
+                    </div>
+                    <div class="time_placar">
+                        <h3>82%</h3>
+                        <p>32 V / 7 D</p>
+                    </div>
+                </div>
+
+                <div class="time">
+                    <div class="time_info">
+                        <h4>Zap na Mesa</h4>
+                        <p>Rafa Mendes + Caio Alves</p>
+                    </div>
+                    <div class="barra_fundo">
+                        <div class="barra_cheia" id="progresso_zap"></div>
+                    </div>
+                    <div class="time_placar">
+                        <h3>68%</h3>
+                        <p>19 V / 9 D</p>
+                    </div>
+                </div>
+
+                <div class="time">
+                    <div class="time_info">
+                        <h4>Naipe Vermelho</h4>
+                        <p>Rafa Mendes, Bia Costa, Caio Alves + Léo Martins</p>
+                    </div>
+                    <div class="barra_fundo">
+                        <div class="barra_cheia" id="progresso_naipe"></div>
+                    </div>
+                    <div class="time_placar">
+                        <h3>64%</h3>
+                        <p>14 V / 8 D</p>
+                    </div>
+                </div>
+
+                <div id="parceria">
+                    <p id="parceria_icone">↗</p>
+                    <p><b>Sua melhor parceria:</b> com Bia, sua taxa de vitória sobe 11 pontos percentuais.</p>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+   
+   
+        let periodos = {
+            "7d": {
+                datas: ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Hoje"],
+                taxas: [66, 67, 65, 68, 69, 70, 71],
+                variacao: "+5,0%"
+            },
+            "30d": {
+                datas: ["01 mai", "08 mai", "15 mai", "22 mai", "26 mai", "Hoje"],
+                taxas: [52, 60, 58, 68, 66, 71],
+                variacao: "+5,4%"
+            },
+            "3m": {
+                datas: ["Mar", "Abr", "Mai", "Hoje"],
+                taxas: [58, 63, 66, 71],
+                variacao: "+13,0%"
+            },
+            "1a": {
+                datas: ["Jun", "Ago", "Out", "Dez", "Fev", "Abr", "Hoje"],
+                taxas: [51, 55, 54, 60, 63, 66, 71],
+                variacao: "+20,0%"
+            }
+        };
+
+        let grafico = null;
+
+        function mostrarUsuario() {
+            let nome = sessionStorage.getItem("NOME_USUARIO");
+            if (nome != null && nome.trim() != "") {
+                let partes = nome.trim().split(" ");
+                let iniciais = partes[0][0];
+                if (partes.length > 1) {
+                    iniciais = iniciais + partes[partes.length - 1][0];
                 }
-                elementoAtual.classList.add("display-none")
-
-                // alterando estilo do botão
-                let btnAtual = document.getElementById(`btnAquario${todosOsGraficos[i].id}`)
-                if (btnAtual.classList.contains("btn-pink")) {
-                    btnAtual.classList.remove("btn-pink")
-                }
-                btnAtual.classList.add("btn-white")
+                document.getElementById("b_usuario").textContent = nome;
+                document.getElementById("avatar").textContent = iniciais.toUpperCase();
             }
         }
 
-        // exibindo - ou não - o gráfico
-        let graficoExibir = document.getElementById(`grafico${idAquario}`)
-        graficoExibir.classList.remove("display-none")
-        graficoExibir.classList.add("display-block")
-
-        // alterando estilo do botão
-        let btnExibir = document.getElementById(`btnAquario${idAquario}`)
-        btnExibir.classList.remove("btn-white")
-        btnExibir.classList.add("btn-pink")
-    }
-
-    // O gráfico é construído com três funções:
-    // 1. obterDadosGrafico -> Traz dados do Banco de Dados para montar o gráfico da primeira vez
-    // 2. plotarGrafico -> Monta o gráfico com os dados trazidos e exibe em tela
-    // 3. atualizarGrafico -> Atualiza o gráfico, trazendo novamente dados do Banco
-
-    // Esta função *obterDadosGrafico* busca os últimos dados inseridos em tabela de medidas.
-    // para, quando carregar o gráfico da primeira vez, já trazer com vários dados.
-    // A função *obterDadosGrafico* também invoca a função *plotarGrafico*
-
-    //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
-    //     Para ajustar o "select", ajuste o comando sql em src/models
-    function obterDadosGrafico(idAquario) {
-
-        alterarTitulo(idAquario)
-
-        if (proximaAtualizacao != undefined) {
-            clearTimeout(proximaAtualizacao);
-        }
-
-        fetch(`/medidas/ultimas/${idAquario}`, { cache: 'no-store' }).then(function (response) {
-            if (response.ok) {
-                response.json().then(function (resposta) {
-                    console.log(`Dados recebidos: ${JSON.stringify(resposta)}`);
-                    resposta.reverse();
-
-                    plotarGrafico(resposta, idAquario);
-
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-            }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
-            });
-    }
-
-    // Esta função *plotarGrafico* usa os dados capturados na função anterior para criar o gráfico
-    // Configura o gráfico (cores, tipo, etc), materializa-o na página e, 
-    // A função *plotarGrafico* também invoca a função *atualizarGrafico*
-    function plotarGrafico(resposta, idAquario) {
-
-        console.log('iniciando plotagem do gráfico...');
-
-        // Criando estrutura para plotar gráfico - labels
-        let labels = [];
-
-        // Criando estrutura para plotar gráfico - dados
-        let dados = {
-            labels: labels,
-            datasets: [
-            {
-                label: 'Temperatura',
-                data: [],
-                fill: false,
-                borderColor: 'rgb(199, 52, 52)',
-                tension: 0.1
-            }]
-        };
-
-        console.log('----------------------------------------------')
-        console.log('Estes dados foram recebidos pela funcao "obterDadosGrafico" e passados para "plotarGrafico":')
-        console.log(resposta)
-
-        // Inserindo valores recebidos em estrutura para plotar o gráfico
-        for (i = 0; i < resposta.length; i++) {
-            var registro = resposta[i];
-            labels.push(registro.momento_grafico);
-            dados.datasets[0].data.push(registro.temperatura);
-        }
-
-        console.log('----------------------------------------------')
-        console.log('O gráfico será plotado com os respectivos valores:')
-        console.log('Labels:')
-        console.log(labels)
-        console.log('Dados:')
-        console.log(dados.datasets)
-        console.log('----------------------------------------------')
-
-        // Criando estrutura para plotar gráfico - config
-        const config = {
-            type: 'line',
-            data: dados,
-        };
-
-        // Adicionando gráfico criado em div na tela
-        let myChart = new Chart(
-            document.getElementById(`myChartCanvas${idAquario}`),
-            config
-        );
-
-        setTimeout(() => atualizarGrafico(idAquario, dados, myChart), 2000);
-    }
-
-
-    // Esta função *atualizarGrafico* atualiza o gráfico que foi renderizado na página,
-    // buscando a última medida inserida em tabela contendo as capturas, 
-
-    //     Se quiser alterar a busca, ajuste as regras de negócio em src/controllers
-    //     Para ajustar o "select", ajuste o comando sql em src/models
-    function atualizarGrafico(idAquario, dados, myChart) {
-
-
-
-        fetch(`/medidas/tempo-real/${idAquario}`, { cache: 'no-store' }).then(function (response) {
-            if (response.ok) {
-                response.json().then(function (novoRegistro) {
-
-                    obterdados(idAquario);
-                    // alertar(novoRegistro, idAquario);
-                    console.log(`Dados recebidos: ${JSON.stringify(novoRegistro)}`);
-                    console.log(`Dados atuais do gráfico:`);
-                    console.log(dados);
-
-                    let avisoCaptura = document.getElementById(`avisoCaptura${idAquario}`)
-                    avisoCaptura.innerHTML = ""
-
-
-                    if (novoRegistro[0].momento_grafico == dados.labels[dados.labels.length - 1]) {
-                        console.log("---------------------------------------------------------------")
-                        console.log("Como não há dados novos para captura, o gráfico não atualizará.")
-                        avisoCaptura.innerHTML = "<i class='fa-solid fa-triangle-exclamation'></i> Foi trazido o dado mais atual capturado pelo sensor. <br> Como não há dados novos a exibir, o gráfico não atualizará."
-                        console.log("Horário do novo dado capturado:")
-                        console.log(novoRegistro[0].momento_grafico)
-                        console.log("Horário do último dado capturado:")
-                        console.log(dados.labels[dados.labels.length - 1])
-                        console.log("---------------------------------------------------------------")
-                    } else {
-                        // tirando e colocando valores no gráfico
-                        dados.labels.shift(); // apagar o primeiro
-                        dados.labels.push(novoRegistro[0].momento_grafico); // incluir um novo momento
-
-                        dados.datasets[0].data.shift();  // apagar o primeiro de temperatura
-                        dados.datasets[0].data.push(novoRegistro[0].temperatura); // incluir uma nova medida de temperatura
-
-                        myChart.update();
+        function criarGrafico() {
+            grafico = new Chart(document.getElementById("grafico_vitorias"), {
+                type: "line",
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: "Taxa de vitória",
+                        data: [],
+                        borderColor: "#d11f36",
+                        backgroundColor: "rgba(209, 31, 54, 0.12)",
+                        borderWidth: 2,
+                        pointBackgroundColor: "white",
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            grid: { display: false },
+                            border: { display: false }
+                        },
+                        y: {
+                            min: 50,
+                            max: 80,
+                            ticks: {
+                                stepSize: 10,
+                                callback: function (valor) {
+                                    return valor + "%";
+                                }
+                            },
+                            border: { display: false, dash: [4, 4] }
+                        }
                     }
-
-                    // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-                    proximaAtualizacao = setTimeout(() => atualizarGrafico(idAquario, dados, myChart), 2000);
-                });
-            } else {
-                console.error('Nenhum dado encontrado ou erro na API');
-                // Altere aqui o valor em ms se quiser que o gráfico atualize mais rápido ou mais devagar
-                proximaAtualizacao = setTimeout(() => atualizarGrafico(idAquario, dados, myChart), 2000);
-            }
-        })
-            .catch(function (error) {
-                console.error(`Erro na obtenção dos dados p/ gráfico: ${error.message}`);
+                }
             });
+        }
 
-    }
-</script>
+        function escolherPeriodo(periodo) {
+            destaquePeriodo(periodo);
+            document.getElementById("variacao_periodo").textContent = periodos[periodo].variacao;
+
+            if (grafico != null) {
+                grafico.data.labels = periodos[periodo].datas;
+                grafico.data.datasets[0].data = periodos[periodo].taxas;
+                grafico.update();
+            }
+        }
+
+        function destaquePeriodo(periodo) {
+            let ids = ["btn_7d", "btn_30d", "btn_3m", "btn_1a"];
+            for (let i = 0; i < ids.length; i = i + 1) {
+                document.getElementById(ids[i]).classList.remove("filtro_ativo");
+            }
+            document.getElementById("btn_" + periodo).classList.add("filtro_ativo");
+        }
+
+        mostrarUsuario();
+        criarGrafico();
+        escolherPeriodo("30d");
+    </script>
+</body>
+</html>
