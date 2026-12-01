@@ -1,10 +1,6 @@
 var dashboardModel = require("../models/dashboardModel");
 
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
 
-// Só aceita inteiro positivo (senão 400 — igual ao padrão dos outros controllers).
 function parseId(valor) {
     var id = Number(valor);
     if (!Number.isInteger(id) || id <= 0) {
@@ -13,7 +9,6 @@ function parseId(valor) {
     return id;
 }
 
-// Períodos que o gráfico entende (botões 7D/30D/3M/1A da dashboard).
 var PERIODOS = {
     "7d": { dias: 7, tipo: "dia" },
     "30d": { dias: 30, tipo: "cinco_dias" },
@@ -37,6 +32,11 @@ var NOMES_MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set"
 function dataCurta(data) {
     function dois(n) { return String(n).padStart(2, "0"); }
     return dois(data.getDate()) + "/" + dois(data.getMonth() + 1);
+}
+
+function horaCurta(data) {
+    function dois(n) { return String(n).padStart(2, "0"); }
+    return dois(data.getHours()) + ":" + dois(data.getMinutes()) + ":" + dois(data.getSeconds());
 }
 
 // Estatísticas a partir das partidas (DESC = mais recente primeiro).
@@ -92,53 +92,62 @@ function taxaDe(partidas) {
     return (vitorias / partidas.length) * 100;
 }
 
-// Faixas do gráfico conforme o período escolhido.
+// Faixas do gráfico. O início pode ser a 1ª partida do usuário quando ela
+// cai dentro do período (conta nova) — senão a série fica só de null e o
+// Chart.js não tem segmento para desenhar a linha.
 function montarBuckets(periodo, inicio, fim) {
     var buckets = [];
+    var tipo = PERIODOS[periodo].tipo;
+    var diasJanela = Math.max(1, Math.ceil((fim - inicio) / 86400000));
     var i;
     var ini;
+    var proximo;
     var fimBucket;
 
-    if (PERIODOS[periodo].tipo === "dia") {
-        // 7d: um ponto por dia, o último é "Hoje".
-        for (i = 0; i < 7; i++) {
-            ini = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + i);
-            fimBucket = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + i + 1);
-            if (fimBucket > fim) {
-                fimBucket = fim;
-            }
-            buckets.push({
-                label: i === 6 ? "Hoje" : DIAS_SEMANA[ini.getDay()],
-                fim: fimBucket
-            });
-        }
-    } else if (PERIODOS[periodo].tipo === "cinco_dias") {
-        // 30d: um ponto a cada 5 dias (6 pontos), o último é "Hoje".
-        for (i = 0; i < 6; i++) {
-            ini = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + i * 5);
-            fimBucket = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + (i + 1) * 5);
-            if (fimBucket > fim) {
-                fimBucket = fim;
-            }
-            buckets.push({
-                label: i === 5 ? "Hoje" : dataCurta(ini),
-                fim: fimBucket
-            });
-        }
-    } else {
-        // 3m / 1a: um ponto por mês, o último é "Hoje".
+    // 3m / 1a: um ponto por mês, desde que a janela cubra 2 meses ou mais.
+    if (tipo === "mes" && diasJanela > 14) {
         var atual = new Date(inicio.getFullYear(), inicio.getMonth(), 1);
-        if (atual < inicio) {
-            atual = new Date(inicio.getFullYear(), inicio.getMonth() + 1, 1);
-        }
         while (atual <= fim) {
-            var proximo = new Date(atual.getFullYear(), atual.getMonth() + 1, 1);
-            fimBucket = proximo > fim ? fim : proximo;
+            proximo = new Date(atual.getFullYear(), atual.getMonth() + 1, 1);
             buckets.push({
                 label: proximo > fim ? "Hoje" : NOMES_MESES[atual.getMonth()],
-                fim: fimBucket
+                fim: proximo > fim ? fim : proximo
             });
             atual = proximo;
+        }
+        if (buckets.length >= 2) {
+            return buckets;
+        }
+        buckets = [];   // janela de 1 mês só: cai pro agrupamento por dia
+    }
+
+    // 7d: um ponto por dia. Demais períodos: um passo que mantém ~6 pontos
+    // (30d cheio = a cada 5 dias; janela curta = a cada dia).
+    var passo = tipo === "dia" ? 1 : Math.max(1, Math.ceil(diasJanela / 6));
+
+    i = 0;
+    while (true) {
+        ini = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + i * passo);
+        if (ini > fim) {
+            break;
+        }
+        proximo = new Date(inicio.getFullYear(), inicio.getMonth(), inicio.getDate() + (i + 1) * passo);
+        fimBucket = proximo > fim ? fim : proximo;
+        buckets.push({ ini: ini, fim: fimBucket });
+        i = i + 1;
+        if (i > 60) {
+            break;
+        }
+    }
+
+    // Rótulos: o último é sempre "Hoje".
+    for (var k = 0; k < buckets.length; k++) {
+        if (k === buckets.length - 1) {
+            buckets[k].label = "Hoje";
+        } else if (passo === 1) {
+            buckets[k].label = DIAS_SEMANA[buckets[k].ini.getDay()];
+        } else {
+            buckets[k].label = dataCurta(buckets[k].ini);
         }
     }
 
@@ -229,12 +238,47 @@ function buscarEvolucao(req, res) {
 
     Promise.all([
         dashboardModel.listarPartidasDoPeriodo(idUsuario, paraSql(inicio), paraSql(fim)),
-        dashboardModel.listarPartidasDoPeriodo(idUsuario, paraSql(inicioAnterior), paraSql(fimAnterior))
+        dashboardModel.listarPartidasDoPeriodo(idUsuario, paraSql(inicioAnterior), paraSql(fimAnterior)),
+        dashboardModel.buscarPrimeiraPartida(idUsuario)
     ]).then(function (resultados) {
         var doPeriodo = resultados[0];          // ASC (cronológico)
         var doPeriodoAnterior = resultados[1];
+        var primeira = resultados[2][0] ? resultados[2][0].primeira : null;
 
-        var buckets = montarBuckets(periodo, inicio, fim);
+        // O gráfico começa na 1ª partida do usuário quando ela cai dentro do
+        // período escolhido (conta nova) — senão a série fica só de null e a
+        // linha não aparece. Com o filtro de 7 dias, por exemplo, a janela
+        // continua cobrindo só os últimos 7 dias (nunca antes da 1ª partida).
+        var inicioGrafico = inicio;
+        if (primeira) {
+            var primeiraDia = zeroHora(new Date(primeira));
+            if (primeiraDia > inicioGrafico) {
+                inicioGrafico = primeiraDia;
+            }
+        }
+
+        var buckets = montarBuckets(periodo, inicioGrafico, fim);
+
+        // Rede de segurança: se a janela gerou menos de 2 faixas (ex.: conta
+        // com todas as partidas no mesmo dia), usa uma faixa por partida —
+        // com 2+ partidas no período a linha sempre aparece.
+        if (buckets.length < 2 && doPeriodo.length >= 2) {
+            var salto = Math.max(1, Math.ceil(doPeriodo.length / 8));
+            var escolhidas = [];
+            for (var m = 0; m < doPeriodo.length; m = m + salto) {
+                escolhidas.push(doPeriodo[m]);
+            }
+            if (escolhidas[escolhidas.length - 1] !== doPeriodo[doPeriodo.length - 1]) {
+                escolhidas.push(doPeriodo[doPeriodo.length - 1]);
+            }
+            buckets = escolhidas.map(function (partida, indice) {
+                var instante = new Date(partida.jogadaEm);
+                return {
+                    label: indice === escolhidas.length - 1 ? "Hoje" : horaCurta(instante),
+                    fim: new Date(instante.getTime() + 1)
+                };
+            });
+        }
 
         // Taxa acumulada: até o fim de cada faixa, considerando o período inteiro.
         var taxas = buckets.map(function (bucket) {

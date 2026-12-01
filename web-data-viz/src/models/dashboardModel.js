@@ -1,8 +1,6 @@
 var database = require("../database/config");
 
-// Monta a parte do WHERE que restringe às partidas em que o usuário jogou:
-// o usuário está no grupo vencedor OU no grupo perdedor da partida
-// (GrupoIntegrante liga Usuario ao Grupo; Partida guarda os dois grupos).
+
 function whereUsuario(idUsuario) {
     return `
         JOIN GrupoIntegrante gi
@@ -11,8 +9,6 @@ function whereUsuario(idUsuario) {
         WHERE gi.Usuario_idUsuario = ${idUsuario}`;
 }
 
-// Todas as partidas que o usuário jogou, da mais recente para a mais antiga.
-// venceu: 1 = venceu a partida, 0 = perdeu.
 function listarPartidasDoUsuario(idUsuario) {
     console.log("ACESSEI O DASHBOARD MODEL \n function listarPartidasDoUsuario():", idUsuario);
     var instrucaoSql = `
@@ -27,8 +23,7 @@ function listarPartidasDoUsuario(idUsuario) {
     return database.executar(instrucaoSql);
 }
 
-// Partidas do usuário dentro de uma janela [inicio, fim) — usado pelo gráfico.
-// Volta em ordem cronológica (ASC) para acumular a taxa ponto a ponto.
+
 function listarPartidasDoPeriodo(idUsuario, inicio, fim) {
     console.log("ACESSEI O DASHBOARD MODEL \n function listarPartidasDoPeriodo():", idUsuario, inicio, "->", fim);
     var instrucaoSql = `
@@ -45,7 +40,19 @@ function listarPartidasDoPeriodo(idUsuario, inicio, fim) {
     return database.executar(instrucaoSql);
 }
 
+function buscarPrimeiraPartida(idUsuario) {
+    console.log("ACESSEI O DASHBOARD MODEL \n function buscarPrimeiraPartida():", idUsuario);
+    var instrucaoSql = `
+        SELECT MIN(p.jogadaEm) AS primeira
+        FROM Partida p
+        ${whereUsuario(idUsuario)};
+    `;
+    console.log("Executando a instrução SQL: \n" + instrucaoSql);
+    return database.executar(instrucaoSql);
+}
+
 module.exports = {
     listarPartidasDoUsuario,
-    listarPartidasDoPeriodo
+    listarPartidasDoPeriodo,
+    buscarPrimeiraPartida
 };

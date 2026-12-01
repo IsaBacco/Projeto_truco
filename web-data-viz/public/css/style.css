@@ -18,6 +18,15 @@
     --cor_bt: #8c8672;
 
     --cor_subTitulo: #6e716c;
+
+    /* cores e fonte das seções de regras */
+    --font-regras: 'Inter', sans-serif;
+    --preto_regras: #0b0b0b;
+    --vermelho_regras: #dc2626;
+    --vermelho_fundo: #fef2f2;
+    --fundo_claro: #fafafa;
+    --borda_clara: #e7e7e7;
+    --cinza_texto: #525252;
 }
 
 *{
@@ -584,94 +593,148 @@ main{
 
 
 
+
+
+
+
+/* ===== MANILHAS ===== */
+#manilhas{
+    padding: 2pc 0;
+}
+
 #manilhas_caixa{
     grid-column: 2;
     background-color: var(--preto_regras);
-    color: white;
-    border-radius: 1.5pc;
-    padding: 2.5pc;
-    box-shadow: 0 0.6pc 1.2pc rgba(0, 0, 0, 0.15);
+    border-radius: 1.8pc;
+    padding: 2pc 2pc 1.4pc;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 }
+
 #manilhas_tag{
-    display: inline-block;
-    /* width: 8pc; */
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3pc;
     background-color: var(--vermelho_regras);
-    border-radius: 2pc;
-    padding: 0.3pc 0.8pc;
-    font-size: 0.75pc;
+    color: white;
+    font-size: 0.7pc;
     font-weight: 800;
+    letter-spacing: 0.03pc;
+    padding: 0.3pc 0.7pc;
+    border-radius: 3pc;
+    margin-bottom: 0.9pc;
 }
+
 #manilhas_caixa h1{
-    font-size: 1.9pc;
-    font-weight: 900;
-    margin: 1pc 0 0.4pc 0;
+    color: white;
+    font-size: 1.65pc;
+    font-weight: 800;
+    letter-spacing: -0.03pc;
+    line-height: 1.15;
+    margin-bottom: 0.5pc;
 }
+
 #manilhas_descricao{
-    color: #a8a8a8;
+    color: #a3a3a3;
+    font-size: 0.9pc;
     line-height: 1.5;
-    max-width: 42pc;
+    max-width: 45pc;
+    margin: 1.2pc 0;
 }
 #manilhas_descricao b{
     color: white;
+    font-weight: 700;
 }
 #manilhas_descricao span{
-    color: #ef4444;
-    font-weight: bold;
+    color: var(--vermelho_regras);
+    font-weight: 700;
 }
 
 #lista_manilhas{
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5pc;
-    margin: 2.5pc 0 1pc 0;
-
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.1pc;
 }
+
 .cards_manilha{
     position: relative;
     background-color: white;
-    color: var(--preto_regras);
-    border: 2px solid var(--borda_clara);
-    border-radius: 1pc;
-    padding: 1.2pc;
-    width: 100%;
+    border: 2px solid transparent;
+    border-radius: 0.9pc;
+    padding: 1.1pc 0.9pc 0.9pc;
+    display: flex;
+    flex-direction: column;
+    min-height: 10.8pc;
 }
 .manilha_forte{
     border-color: var(--vermelho_regras);
 }
+
 .manilha_posicao{
     position: absolute;
-    top: -0.7pc;
-    right: 0.7pc;
-    background-color: #292929;
+    top: -0.55pc;
+    right: 0.75pc;
+    background-color: #1f1f1f;
     color: white;
-    border-radius: 2pc;
-    padding: 0.2pc 0.7pc;
-    font-size: 0.65pc;
+    font-size: 0.8pc;
     font-weight: 800;
+    letter-spacing: 0.02pc;
+    padding: 0.2pc 0.5pc;
+    border-radius: 3pc;
+    white-space: nowrap;
 }
 .manilha_forte .manilha_posicao{
     background-color: var(--vermelho_regras);
 }
 
-.img_manilha{
-    display: block;
-    width: 100%;
-    height: 8pc;
-    object-fit: contain;
-    margin-bottom: 1pc;
+.manilha_topo{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--preto_regras);
 }
+.manilha_valor{
+    font-size: 2.5pc;
+    font-weight: 800;
+    line-height: 1;
+}
+
+
+.manilha_nipe_grande{
+    display: block;
+    text-align: center;
+    font-size: 5pc;
+    line-height: 1;
+    color: var(--preto_regras);
+    margin: 1pc 0 1.1pc;
+}
+
 .cards_manilha h3{
-    font-weight: 900;
+    color: var(--preto_regras);
+    font-size: 0.95pc;
+    font-weight: 800;
+    letter-spacing: -0.01pc;
+    margin-top: auto;
 }
 .manilha_naipe{
     color: #737373;
-    font-size: 0.8pc;
-    margin-top: 0.3pc;
+    font-size: 0.6pc;
+    font-weight: 600;
+    margin-top: 0.2pc;
 }
+
+/* vermelho dentro das cartas (copas e ouros) */
+.cards_manilha .texto_vermelho{
+    color: var(--vermelho_regras);
+}
+
 #manilhas_nota{
-    color: #8a8a8a;
-    font-size: 0.75pc;
+    color: #737373;
+    font-size: 1pc;
+    margin-top: 1.1pc;
 }
+
+
+
 
 
 
@@ -706,28 +769,44 @@ main{
     font-size: 0.75pc;
     font-weight: 800;
 }
-
 #lista_comuns{
     display: grid;
     grid-template-columns: repeat(10, 1fr);
     gap: 0.7pc;
 }
+
 .cards_comuns{
     border: 1px solid #d4d4d4;
     border-radius: 0.7pc;
-    padding: 0.5pc;
+    padding: 0.6pc;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 0.5pc;
+    justify-content: space-between;   
+    aspect-ratio: 4 / 5;             
+    background-color: #fff;
 }
-.comum_forte{
-    border-color: var(--preto_regras);
+
+
+
+
+.carta_valor{
+    align-self: flex-start;           
+    font-size: 1.5pc;
+    font-weight: 800;
+    line-height: 1;
+    color: #111;
 }
-.comum_fraca{
-    background-color: #f6f6f6;
-    border-color: var(--borda_clara);
-    opacity: 0.6;
+
+.carta_nipe{
+    font-size: 3pc;
+    line-height: 1;
+    color: #111;
+}
+
+/* garante o vermelho dentro das cartas, mesmo que .texto_vermelho esteja limitada a h2/h3 */
+.cards_comuns .texto_vermelho{
+    color: #d62828;
 }
 
 .img_comum{
@@ -740,9 +819,11 @@ main{
 }
 .cards_comuns p{
     color: #8a8a8a;
-    font-size: 0.65pc;
+    font-size: 1pc;
     font-weight: bold;
 }
+
+
 
 #apostas_regras{
     display: grid;
