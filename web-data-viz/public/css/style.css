@@ -445,13 +445,20 @@ main{
     text-align: center;
     font-size: 1.3pc;
     padding: 1pc 0;
-            /* border: 4px solid var(--borda_placar); */
     border-bottom: none;
     border-radius: 2pc 2pc 0 0;
-            /* margin-top: 3pc; */
     grid-column: 1/4;
     grid-row: 0;
 
+}
+.vitorias{
+    background-color: var(--bt_menosUm);
+    color: var(--amarelo);
+    font-size: 0.65pc;
+    font-weight: 800;
+    letter-spacing: 0.1pc;
+    padding: 0.45pc 1pc;
+    border-radius: 3pc;
 }
 
 
@@ -724,7 +731,6 @@ main{
     margin-top: 0.2pc;
 }
 
-/* vermelho dentro das cartas (copas e ouros) */
 .cards_manilha .texto_vermelho{
     color: var(--vermelho_regras);
 }

@@ -80,6 +80,7 @@
                     <!-- <img id="nipe_coracao" src="./assets/coracao.png" alt=""> -->
                     <p class="dupla">EQUIPE 01</p>
                     <input  id="nome_time1" type="text" value="CLAN TEPES">
+                    <p class="vitorias" id="vitorias_time1">0 VITÓRIAS</p>
                     <!-- <h1 class="nome_equipe">CLAN TEPES</h1> -->
                     <h1 class="ponto" id="ponto_time1">0</h1>
                     <div class="placar_botao">
@@ -112,6 +113,7 @@
                     <!-- <img id="nipe_espada" src="./assets/espadas.png" alt=""> -->
                     <p class="dupla">EQUIPE 01</p>
                     <input  id="nome_time2" type="text" value="R||M">
+                    <p class="vitorias" id="vitorias_time1">0 VITÓRIAS</p>
                     <h1 class="ponto" id="ponto_time2">0</h1>
                     <div class="placar_botao">
                         <button id="btn_menos2" class="menosUm" onclick="subtrairPonto(2)">-1</button>
@@ -378,157 +380,252 @@
 </html>
 
     <script>
-        let valendo = 1;
-        let ponto1 = 0;
-        let ponto2 = 0;
-        let travado = false;
-        let botoesValendo = { 1: "btn_val_1", 3: "btn_val_3", 6: "btn_val_6", 9: "btn_val_9", 12: "doze" };
 
-        // Menu do header: logado = só Dashboard; deslogado = Login + Criar conta
-        function atualizarMenu() {
-            let logado = sessionStorage.ID_USUARIO != null && sessionStorage.ID_USUARIO != "";
-            document.getElementById("login").style.display = logado ? "none" : "";
-            document.getElementById("cadastrase").style.display = logado ? "none" : "";
-            document.getElementById("dashboard").style.display = logado ? "" : "none";
+    let valendo = 1;
+    let ponto1 = 0;
+    let ponto2 = 0;
+    let travado = false;
+    let vitorias1 = 0;
+    let vitorias2 = 0;
+
+    function atualizarMenu(){
+
+        let logado = false;
+
+        if(sessionStorage.ID_USUARIO != null && sessionStorage.ID_USUARIO != ""){
+            logado = true;
         }
 
-        // Envia o resultado pro banco — só registra se o usuário estiver logado.
-        // Fora da sessão o placar continua funcionando, mas nada é gravado.
-        function registrarPartidaNoBanco() {
-            let idUsuario = sessionStorage.ID_USUARIO;
-            if (idUsuario == null || idUsuario == "") {
-                console.log("Partida não registrada: usuário não está logado.");
-                return;
-            }
+        if(logado == true){
+            login.style.display = "none";
+            cadastrase.style.display = "none";
+            dashboard.style.display = "";
+        } else {
+            login.style.display = "";
+            cadastrase.style.display = "";
+            dashboard.style.display = "none";
+        }
 
-            let nome1 = document.getElementById("nome_time1").value.trim() || "EQUIPE 01";
-            let nome2 = document.getElementById("nome_time2").value.trim() || "EQUIPE 02";
+    }
 
-            fetch("/partidas/registrar", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    idUsuario: idUsuario,
-                    nomeTime1: nome1,
-                    nomeTime2: nome2,
-                    pontosTime1: ponto1,
-                    pontosTime2: ponto2
-                })
-            }).then(function (resposta) {
-                if (!resposta.ok) {
-                    throw new Error("Status " + resposta.status);
+    function registrarPartidaNoBanco(){
+
+        let idUsuario = sessionStorage.ID_USUARIO;
+
+        if(idUsuario == null || idUsuario == ""){
+            return;
+        }
+
+        let nome1 = nome_time1.value;
+        let nome2 = nome_time2.value;
+
+        if(nome1 == ""){
+            nome1 = "EQUIPE 01";
+        }
+        if(nome2 == ""){
+            nome2 = "EQUIPE 02";
+        }
+
+        fetch("/partidas/registrar", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                idUsuario: idUsuario,
+                nomeTime1: nome1,
+                nomeTime2: nome2,
+                pontosTime1: ponto1,
+                pontosTime2: ponto2
+            })
+        });
+
+    }
+
+    function escolherValendo(valor){
+
+        if(travado == false){
+            valendo = valor;
+            partida_valendo.innerHTML = `VALENDO ${valor}`;
+            btn_mais1.innerHTML = `+${valor}`;
+            btn_menos1.innerHTML = `-${valor}`;
+            btn_mais2.innerHTML = `+${valor}`;
+            btn_menos2.innerHTML = `-${valor}`;
+            destaqueValendo();
+        }
+
+    }
+
+    function destaqueValendo(){
+
+        btn_val_1.style.backgroundColor = "";
+        btn_val_1.style.color = "";
+        btn_val_1.style.borderColor = "";
+
+        btn_val_3.style.backgroundColor = "";
+        btn_val_3.style.color = "";
+        btn_val_3.style.borderColor = "";
+
+        btn_val_6.style.backgroundColor = "";
+        btn_val_6.style.color = "";
+        btn_val_6.style.borderColor = "";
+
+        btn_val_9.style.backgroundColor = "";
+        btn_val_9.style.color = "";
+        btn_val_9.style.borderColor = "";
+
+        doze.style.backgroundColor = "";
+        doze.style.color = "";
+        doze.style.borderColor = "";
+
+        if(valendo == 1){
+            btn_val_1.style.backgroundColor = "#f1c75b";
+            btn_val_1.style.color = "#191812";
+            btn_val_1.style.borderColor = "#f1c75b";
+        } else if(valendo == 3){
+            btn_val_3.style.backgroundColor = "#f1c75b";
+            btn_val_3.style.color = "#191812";
+            btn_val_3.style.borderColor = "#f1c75b";
+        } else if(valendo == 6){
+            btn_val_6.style.backgroundColor = "#f1c75b";
+            btn_val_6.style.color = "#191812";
+            btn_val_6.style.borderColor = "#f1c75b";
+        } else if(valendo == 9){
+            btn_val_9.style.backgroundColor = "#f1c75b";
+            btn_val_9.style.color = "#191812";
+            btn_val_9.style.borderColor = "#f1c75b";
+        } else {
+            doze.style.backgroundColor = "#f1c75b";
+            doze.style.color = "#191812";
+            doze.style.borderColor = "#f1c75b";
+        }
+
+    }
+
+    function somarPonto(time){
+
+        if(travado == false){
+
+            if(time == 1){
+                ponto1 = ponto1 + valendo;
+
+                if(ponto1 > 12){
+                    ponto1 = 12;
                 }
-                return resposta.json();
-            }).then(function (json) {
-                console.log("Partida registrada na dashboard:", json);
-            }).catch(function (erro) {
-                console.log("Erro ao registrar a partida:", erro);
-            });
-        }
 
-        function escolherValendo(valor) {
-            if (travado == false) {
-                valendo = valor;
-                document.getElementById("partida_valendo").textContent = "VALENDO " + valor;
-                document.getElementById("btn_mais1").textContent = "+" + valor;
-                document.getElementById("btn_menos1").textContent = "-" + valor;
-                document.getElementById("btn_mais2").textContent = "+" + valor;
-                document.getElementById("btn_menos2").textContent = "-" + valor;
-                destaqueValendo();
-            }
-        }
+                ponto_time1.innerHTML = ponto1;
 
-        function destaqueValendo() {
-            let ids = ["btn_val_1", "btn_val_3", "btn_val_6", "btn_val_9", "doze" ];
-            for (let i = 0; i < ids.length; i = i + 1) {
-                document.getElementById(ids[i]).style.backgroundColor = "";
-                document.getElementById(ids[i]).style.color = "";
-                document.getElementById(ids[i]).style.borderColor = "";
-            }
-            let ativo = document.getElementById(botoesValendo[valendo]);
-            ativo.style.backgroundColor = "#f1c75b";
-            ativo.style.color = "#191812";
-            ativo.style.borderColor = "#f1c75b";
-        }
-
-        function somarPonto(time) {
-            if (travado == false) {
-                if (time == 1) {
-                    ponto1 = ponto1 + valendo;
-                    if (ponto1 > 12) {
-                        ponto1 = 12;
-                    }
-                    document.getElementById("ponto_time1").textContent = ponto1;
-                    if (ponto1 == 12) {
-                        mostrarVitoria(1);
-                    }
-                } else {
-                    ponto2 = ponto2 + valendo;
-                    if (ponto2 > 12) {
-                        ponto2 = 12;
-                    }
-                    document.getElementById("ponto_time2").textContent = ponto2;
-                    if (ponto2 == 12) {
-                        mostrarVitoria(2);
-                    }
+                if(ponto1 == 12){
+                    mostrarVitoria(1);
                 }
-            }
-        }
 
-        function subtrairPonto(time) {
-            if (travado == false) {
-                if (time == 1) {
-                    ponto1 = ponto1 - valendo;
-                    if (ponto1 < 0) {
-                        ponto1 = 0;
-                    }
-                    document.getElementById("ponto_time1").textContent = ponto1;
-                } else {
-                    ponto2 = ponto2 - valendo;
-                    if (ponto2 < 0) {
-                        ponto2 = 0;
-                    }
-                    document.getElementById("ponto_time2").textContent = ponto2;
-                }
-            }
-        }
-
-        function mostrarVitoria(time) {
-            travado = true;
-            let nome = "";
-            if (time == 1) {
-                nome = document.getElementById("nome_time1").value;
-                if (nome == "") {
-                    nome = "EQUIPE 01";
-                }
             } else {
-                nome = document.getElementById("nome_time2").value;
-                if (nome == "") {
-                    nome = "EQUIPE 02";
+                ponto2 = ponto2 + valendo;
+
+                if(ponto2 > 12){
+                    ponto2 = 12;
+                }
+
+                ponto_time2.innerHTML = ponto2;
+
+                if(ponto2 == 12){
+                    mostrarVitoria(2);
                 }
             }
-            let banner = document.getElementById("vitoria");
-            banner.textContent = "VITÓRIA DE " + nome + "! A QUEDA TERMINOU EM 12 PONTOS.";
-            banner.style.display = "block";
-            document.getElementById("placar_placar").style.marginTop = "0.1";
 
-            // Alguém chegou a 12: registra a partida (se estiver logado)
-            registrarPartidaNoBanco();
         }
 
-        function reiniciarPartida() {
-            ponto1 = 0;
-            ponto2 = 0;
-            travado = false;
-            document.getElementById("ponto_time1").textContent = ponto1;
-            document.getElementById("ponto_time2").textContent = ponto2;
-            escolherValendo(1);
-            let banner = document.getElementById("vitoria");
-            banner.textContent = "";
-            banner.style.display = "none";
-            
+    }
+
+    function subtrairPonto(time){
+
+        if(travado == false){
+
+            if(time == 1){
+                ponto1 = ponto1 - valendo;
+
+                if(ponto1 < 0){
+                    ponto1 = 0;
+                }
+
+                ponto_time1.innerHTML = ponto1;
+
+            } else {
+                ponto2 = ponto2 - valendo;
+
+                if(ponto2 < 0){
+                    ponto2 = 0;
+                }
+
+                ponto_time2.innerHTML = ponto2;
+            }
+
         }
 
-        destaqueValendo();
-        atualizarMenu();
-    </script>
+    }
+
+    function atualizarVitorias(){
+
+        if(vitorias1 == 1){
+            vitorias_time1.innerHTML = `${vitorias1} VITÓRIA`;
+        } else {
+            vitorias_time1.innerHTML = `${vitorias1} VITÓRIAS`;
+        }
+
+        if(vitorias2 == 1){
+            vitorias_time2.innerHTML = `${vitorias2} VITÓRIA`;
+        } else {
+            vitorias_time2.innerHTML = `${vitorias2} VITÓRIAS`;
+        }
+
+    }
+
+    function mostrarVitoria(time){
+
+        travado = true;
+        let nome = "";
+
+        if(time == 1){
+            vitorias1 = vitorias1 + 1;
+            nome = nome_time1.value;
+
+            if(nome == ""){
+                nome = "EQUIPE 01";
+            }
+
+        } else {
+            vitorias2 = vitorias2 + 1;
+            nome = nome_time2.value;
+
+            if(nome == ""){
+                nome = "EQUIPE 02";
+            }
+        }
+
+        atualizarVitorias();
+
+        vitoria.innerHTML = `VITÓRIA DE ${nome}! A QUEDA TERMINOU EM 12 PONTOS.`;
+        vitoria.style.display = "block";
+
+        registrarPartidaNoBanco();
+
+    }
+
+    function reiniciarPartida(){
+
+        ponto1 = 0;
+        ponto2 = 0;
+        travado = false;
+
+        ponto_time1.innerHTML = ponto1;
+        ponto_time2.innerHTML = ponto2;
+
+        escolherValendo(1);
+
+        vitoria.innerHTML = ``;
+        vitoria.style.display = "none";
+
+    }
+
+    destaqueValendo();
+    atualizarMenu();
+
+</script>
