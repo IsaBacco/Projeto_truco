@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/dashboards.css">
+    <script src="../js/sessao.js"></script>
+
+    <title>Histórico de Partidas</title>
+</head>
+<body>
+
+    <header>
+        <div id="logoNome">
+            <h2>Nsoqc</h2>
+        </div>
+
+        <nav id="navbar">
+            <a href="dashboard.html">Visão geral</a>
+            <a class="ativo" href="historico.html">Histórico</a>
+            <a href="#">Times</a>
+        </nav>
+
+        <div id="usuario">
+            <p id="avatar">RM</p>
+            <p id="b_usuario">Rafa Mendes</p>
+            <button id="btn_sair" onclick="limparSessao()">Sair</button>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="inicio">
+            <div id="titulo_painel">
+                <p id="p_painel">HISTÓRICO DE PARTIDAS</p>
+                <p class="p_descricao">Acompanhe o registro completo dos seus jogos na mesa.</p>
+            </div>
+
+            <a id="nova_partida" href="../index.html#placar">Nova partida</a>
+        </section>
+
+        <section class="painel" id="painel_historico">
+
+            <div class="painel_titulo">
+                <div>
+                    <p class="painel_tag">REGISTROS RECENTES</p>
+                    <h2>Todas as partidas</h2>
+                </div>
+
+                <div id="filtros">
+                    <button class="filtro_ativo" id="btn_todos" onclick="filtrarPartidas('todos')">TODAS</button>
+                    <button id="btn_vitorias" onclick="filtrarPartidas('vitoria')">VITÓRIAS</button>
+                    <button id="btn_derrotas" onclick="filtrarPartidas('derrota')">DERROTAS</button>
+                </div>
+            </div>
+
+            <div class="tabela_container">
+                <table id="tabela_partidas">
+                    <thead>
+                        <tr>
+                            <th>Resultado</th>
+                            <th>Formação / Time</th>
+                            <th>Adversários</th>
+                            <th>Placar</th>
+                            <th>Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo_tabela">
+                        <tr><td colspan="5" class="tabela_vazia">Carregando partidas...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        let idUsuario = sessionStorage.ID_USUARIO;
+        if (idUsuario == null || idUsuario == "") {
+            window.location = "../login.html";
+        }
+
+        // Preenchido com as partidas reais vindas da API.
+        let listaPartidas = [];
+
+        // Data vinda do banco (JSON em UTC, ex.: "2026-12-01T23:59:47.000Z")
+        // -> "01/12/2026 23:59" no horário local de quem está vendo.
+        function formatarData(jogadaEm) {
+            let data = new Date(jogadaEm);
+            if (isNaN(data.getTime())) {
+                return jogadaEm;
+            }
+            let dois = function (n) { return String(n).padStart(2, "0"); };
+            return dois(data.getDate()) + "/" + dois(data.getMonth() + 1) +
+                "/" + data.getFullYear() + " " +
+                dois(data.getHours()) + ":" + dois(data.getMinutes());
+        }
+
+        function mostrarUsuario() {
+            let nome = sessionStorage.getItem("NOME_USUARIO");
+            if (nome != null && nome.trim() != "") {
+                let partes = nome.trim().split(" ");
+                let iniciais = partes[0][0];
+                if (partes.length > 1) {
+                    iniciais = iniciais + partes[partes.length - 1][0];
+                }
+                document.getElementById("b_usuario").textContent = nome;
+                document.getElementById("avatar").textContent = iniciais.toUpperCase();
+            }
+        }
+
+        function renderizarTabela(dados) {
+            let tbody = document.getElementById("corpo_tabela");
+            tbody.innerHTML = "";
+
+            if (dados.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="tabela_vazia">Nenhuma partida encontrada para este filtro.</td></tr>`;
+                return;
+            }
+
+            for (let i = 0; i < dados.length; i++) {
+                let p = dados[i];
+                let isVitoria = p.resultado === "vitoria";
+                let badgeClasse = isVitoria ? "badge_vitoria" : "badge_derrota";
+                let badgeTexto = isVitoria ? "Vitória" : "Derrota";
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td><span class="badge ${badgeClasse}">${badgeTexto}</span></td>
+                        <td class="td_destaque">${p.time}</td>
+                        <td class="td_secundario">${p.adversarios}</td>
+                        <td class="td_placar">${p.placar}</td>
+                        <td class="td_secundario">${p.data}</td>
+                    </tr>
+                `;
+            }
+        }
+
+        function filtrarPartidas(filtro) {
+            document.getElementById("btn_todos").classList.remove("filtro_ativo");
+            document.getElementById("btn_vitorias").classList.remove("filtro_ativo");
+            document.getElementById("btn_derrotas").classList.remove("filtro_ativo");
+
+            if (filtro === "todos") {
+                document.getElementById("btn_todos").classList.add("filtro_ativo");
+                renderizarTabela(listaPartidas);
+            } else if (filtro === "vitoria") {
+                document.getElementById("btn_vitorias").classList.add("filtro_ativo");
+                renderizarTabela(listaPartidas.filter(p => p.resultado === "vitoria"));
+            } else {
+                document.getElementById("btn_derrotas").classList.add("filtro_ativo");
+                renderizarTabela(listaPartidas.filter(p => p.resultado === "derrota"));
+            }
+        }
+
+        // Busca as partidas reais do usuário em /dashboard/historico/:id
+        function carregarHistorico() {
+            fetch(`/dashboard/historico/${idUsuario}`)
+                .then(function (resposta) {
+                    if (!resposta.ok) {
+                        throw new Error("Status " + resposta.status);
+                    }
+                    return resposta.json();
+                })
+                .then(function (json) {
+                    listaPartidas = json.map(function (p) {
+                        return {
+                            resultado: p.resultado,
+                            time: p.time,
+                            adversarios: p.adversarios,
+                            placar: p.placar,
+                            data: formatarData(p.jogadaEm)
+                        };
+                    });
+                    // Mantém o filtro que está ativo na tela.
+                    if (document.getElementById("btn_vitorias").classList.contains("filtro_ativo")) {
+                        filtrarPartidas("vitoria");
+                    } else if (document.getElementById("btn_derrotas").classList.contains("filtro_ativo")) {
+                        filtrarPartidas("derrota");
+                    } else {
+                        filtrarPartidas("todos");
+                    }
+                })
+                .catch(function (erro) {
+                    console.log("Erro ao carregar histórico:", erro);
+                    document.getElementById("corpo_tabela").innerHTML =
+                        `<tr><td colspan="5" class="tabela_vazia">Erro ao carregar o histórico. Tente novamente.</td></tr>`;
+                });
+        }
+
+        mostrarUsuario();
+        carregarHistorico();
+
+        // Atualiza quando a aba volta a ter foco (ex.: depois de marcar uma
+        // partida no placar em outra aba) — mesmo comportamento da dashboard.
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) {
+                carregarHistorico();
+            }
+        });
+
+        window.addEventListener("focus", function () {
+            carregarHistorico();
+        });
+    </script>
+</body>
+</html>

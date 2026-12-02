@@ -316,7 +316,47 @@ function buscarEvolucao(req, res) {
     });
 }
 
+// ---------------------------------------------------------------------------
+// Histórico da página Histórico (GET /dashboard/historico/:idUsuario)
+// ---------------------------------------------------------------------------
+
+function buscarHistorico(req, res) {
+    var idUsuario = parseId(req.params.idUsuario);
+    if (idUsuario == null) {
+        res.status(400).json({ mensagem: "Usuário inválido." });
+        return;
+    }
+
+    dashboardModel.listarHistoricoDoUsuario(idUsuario)
+        .then(function (partidas) {
+            // Converte para o formato que o front já espera na tabela.
+            var historico = partidas.map(function (p) {
+                var venceu = Number(p.venceu) === 1;
+                return {
+                    idPartida: p.idPartida,
+                    resultado: venceu ? "vitoria" : "derrota",
+                    time: p.time,
+                    adversarios: p.adversarios,
+                    pontosMeu: p.pontosMeu,
+                    pontosAdversario: p.pontosAdversario,
+                    // pontosPerdedor é nullable no banco: evita "12 x null".
+                    placar: p.pontosMeu + " x " +
+                        (p.pontosAdversario == null ? "—" : p.pontosAdversario),
+                    jogadaEm: p.jogadaEm
+                };
+            });
+
+            res.status(200).json(historico);
+        })
+        .catch(function (erro) {
+            console.log(erro);
+            console.log("Houve um erro ao buscar o histórico.", erro.sqlMessage);
+            res.status(500).json(erro.sqlMessage);
+        });
+}
+
 module.exports = {
     buscarKpis,
-    buscarEvolucao
+    buscarEvolucao,
+    buscarHistorico
 };

@@ -1,0 +1,81 @@
+/* página de histórico */
+
+#painel_historico {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5pc;
+}
+
+.tabela_container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#tabela_partidas {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#tabela_partidas th {
+    color: var(--cor_subTitulo);
+    font-size: 0.7pc;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08pc;
+    padding: 0 1pc 0.9pc 1pc;
+    border-bottom: 1px solid var(--borda_card);
+}
+
+#tabela_partidas td {
+    padding: 1.1pc 1pc;
+    border-bottom: 1px solid #f0e9ea;
+    font-size: 0.85pc;
+}
+
+#tabela_partidas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#tabela_partidas tbody tr:hover {
+    background-color: #faf8f8;
+}
+
+.td_destaque {
+    font-weight: 700;
+    color: var(--preto);
+}
+
+.td_secundario {
+    color: var(--cor_subTitulo);
+}
+
+.td_placar {
+    font-weight: 800;
+    color: var(--preto);
+    letter-spacing: 0.05pc;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.35pc 0.75pc;
+    border-radius: 0.5pc;
+    font-size: 0.7pc;
+    font-weight: 800;
+}
+
+.badge_vitoria {
+    background-color: rgba(201, 26, 47, 0.1);
+    color: var(--vermelho);
+}
+
+.badge_derrota {
+    background-color: #f3eeef;
+    color: var(--cor_subTitulo);
+}
+
+.tabela_vazia {
+    text-align: center;
+    color: var(--cor_subTitulo);
+    padding: 2pc !important;
+}
