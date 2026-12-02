@@ -533,14 +533,14 @@ main{
     margin-bottom: 3pc;
 }
 #titulo_jogar h1{
-    font-size: 2.5pc;
+    font-size: 4pc;
     font-weight: 900;
 
 }
 #p_jogar{
     color: var(--vermelho_regras);
     font-weight: 800;
-    font-size: 0.8pc;
+    font-size: 1pc;
 }
 .p_descricao{
     color: var(--cinza_texto);
@@ -549,7 +549,7 @@ main{
     max-width: 36pc;
 }
 .p_descricao b{
-    color: var(--preto_regras);
+    color: var(--preto);
 }
 
 #cards_jogar{
@@ -577,17 +577,18 @@ main{
     background-color: var(--preto_regras);
     color: white;
     font-weight: 800;
+    font-size: 1.4pc;
 }
 .passo_vermelho{
     background-color: var(--vermelho_regras);
 }
 .cards_como h3{
-    font-size: 1.1pc;
+    font-size: 1.3pc;
     font-weight: 800;
 }
 .como_descricao{
     color: var(--cinza_texto);
-    font-size: 0.9pc;
+    font-size: 1pc;
     line-height: 1.6;
 }
 
@@ -597,7 +598,8 @@ main{
 
 
 
-/* ===== MANILHAS ===== */
+
+
 #manilhas{
     padding: 2pc 0;
 }
@@ -626,7 +628,7 @@ main{
 
 #manilhas_caixa h1{
     color: white;
-    font-size: 1.65pc;
+    font-size: 2pc;
     font-weight: 800;
     letter-spacing: -0.03pc;
     line-height: 1.15;
@@ -635,7 +637,7 @@ main{
 
 #manilhas_descricao{
     color: #a3a3a3;
-    font-size: 0.9pc;
+    font-size: 1pc;
     line-height: 1.5;
     max-width: 45pc;
     margin: 1.2pc 0;
@@ -710,14 +712,14 @@ main{
 
 .cards_manilha h3{
     color: var(--preto_regras);
-    font-size: 0.95pc;
+    font-size: 1.2pc;
     font-weight: 800;
     letter-spacing: -0.01pc;
     margin-top: auto;
 }
 .manilha_naipe{
     color: #737373;
-    font-size: 0.6pc;
+    font-size: 1pc;
     font-weight: 600;
     margin-top: 0.2pc;
 }
@@ -754,11 +756,12 @@ main{
     gap: 1pc;
 }
 #titulo_comuns h2{
+    font-size: 2.5pc;
     font-weight: 900;
 }
 #titulo_comuns div p{
     color: var(--cinza_texto);
-    font-size: 0.9pc;
+    font-size: 1pc;
     margin-top: 0.3pc;
 }
 #comuns_tag{
@@ -900,9 +903,6 @@ main{
 
 #dicas{
     padding: 2pc 0;
-    background-color: #f8f9fa;
-    background-image: radial-gradient(#d6d9de 1px, transparent 1px);
-    /* !!!! */
     background-size: 1.5pc 1.5pc;
 }
 #cards_dicas{
@@ -951,11 +951,21 @@ main{
 }
 
 
-#footer_div{
 
+footer{
+    grid-column: 1/4;
+    display: grid;
+    grid-template-columns: 0.2fr 2fr 0.2fr;
+    grid-template-rows: auto;
+    background-color: var(--bt_menosUm);
+}
+
+#footer_div{
+    
     grid-column: 2;
     display: flex;
     justify-content: space-between;
+    align-content: center;
     padding: 2pc 0;
     align-items: center;
 }
