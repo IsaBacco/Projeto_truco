@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../css/dashboards.css">
+    <link rel="stylesheet" href="../css/historico.css">
     <script src="../js/sessao.js"></script>
 
     <title>Histórico de Partidas</title>
@@ -22,7 +23,6 @@
         <nav id="navbar">
             <a href="dashboard.html">Visão geral</a>
             <a class="ativo" href="historico.html">Histórico</a>
-            <a href="#">Times</a>
         </nav>
 
         <div id="usuario">
@@ -51,10 +51,13 @@
                     <h2>Todas as partidas</h2>
                 </div>
 
-                <div id="filtros">
-                    <button class="filtro_ativo" id="btn_todos" onclick="filtrarPartidas('todos')">TODAS</button>
-                    <button id="btn_vitorias" onclick="filtrarPartidas('vitoria')">VITÓRIAS</button>
-                    <button id="btn_derrotas" onclick="filtrarPartidas('derrota')">DERROTAS</button>
+                <div id="area_filtros">
+                    <div id="filtros">
+                        <button class="filtro_ativo" id="btn_todos" onclick="filtrarPartidas('todos')">TODAS</button>
+                        <button id="btn_vitorias" onclick="filtrarPartidas('vitoria')">VITÓRIAS</button>
+                        <button id="btn_derrotas" onclick="filtrarPartidas('derrota')">DERROTAS</button>
+                    </div>
+                    <p id="tag_registros">0 partidas</p>
                 </div>
             </div>
 
@@ -141,21 +144,41 @@
             }
         }
 
+        // Escreve a tag de contagem abaixo do filtro:
+        // "50 partidas" em TODAS, "12 vitórias" em VITÓRIAS, "8 derrotas" em DERROTAS.
+        function atualizarTagRegistros(total, filtro) {
+            let palavra;
+
+            if (filtro === "vitoria") {
+                palavra = total === 1 ? "vitória" : "vitórias";
+            } else if (filtro === "derrota") {
+                palavra = total === 1 ? "derrota" : "derrotas";
+            } else {
+                palavra = total === 1 ? "partida" : "partidas";
+            }
+
+            document.getElementById("tag_registros").textContent = total + " " + palavra;
+        }
+
         function filtrarPartidas(filtro) {
             document.getElementById("btn_todos").classList.remove("filtro_ativo");
             document.getElementById("btn_vitorias").classList.remove("filtro_ativo");
             document.getElementById("btn_derrotas").classList.remove("filtro_ativo");
 
-            if (filtro === "todos") {
-                document.getElementById("btn_todos").classList.add("filtro_ativo");
-                renderizarTabela(listaPartidas);
-            } else if (filtro === "vitoria") {
+            let dados = listaPartidas;
+
+            if (filtro === "vitoria") {
                 document.getElementById("btn_vitorias").classList.add("filtro_ativo");
-                renderizarTabela(listaPartidas.filter(p => p.resultado === "vitoria"));
-            } else {
+                dados = listaPartidas.filter(p => p.resultado === "vitoria");
+            } else if (filtro === "derrota") {
                 document.getElementById("btn_derrotas").classList.add("filtro_ativo");
-                renderizarTabela(listaPartidas.filter(p => p.resultado === "derrota"));
+                dados = listaPartidas.filter(p => p.resultado === "derrota");
+            } else {
+                document.getElementById("btn_todos").classList.add("filtro_ativo");
             }
+
+            renderizarTabela(dados);
+            atualizarTagRegistros(dados.length, filtro);
         }
 
         // Busca as partidas reais do usuário em /dashboard/historico/:id

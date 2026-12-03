@@ -4,6 +4,26 @@
     display: flex;
     flex-direction: column;
     gap: 1.5pc;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* tag com a contagem dos registros, abaixo do filtro */
+
+#area_filtros {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.6pc;
+}
+
+#tag_registros {
+    background-color: #f3eeef;
+    color: var(--cor_subTitulo);
+    font-weight: 800;
+    font-size: 0.7pc;
+    letter-spacing: 0.05pc;
+    padding: 0.4pc 0.9pc;
+    border-radius: 2pc;
 }
 
 .tabela_container {
@@ -18,18 +38,16 @@
 }
 
 #tabela_partidas th {
-    color: var(--cor_subTitulo);
-    font-size: 0.7pc;
+    color: var(--preto);
+    font-size: 0.8pc;
     font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.08pc;
     padding: 0 1pc 0.9pc 1pc;
-    border-bottom: 1px solid var(--borda_card);
+    border-bottom: 1px solid #eee;
 }
 
 #tabela_partidas td {
     padding: 1.1pc 1pc;
-    border-bottom: 1px solid #f0e9ea;
+    border-bottom: 1px solid #eee;
     font-size: 0.85pc;
 }
 
@@ -56,22 +74,24 @@
     letter-spacing: 0.05pc;
 }
 
+/* badges de resultado — pílula verde (vitória) / vermelha (derrota), igual à imagem */
+
 .badge {
     display: inline-block;
-    padding: 0.35pc 0.75pc;
-    border-radius: 0.5pc;
+    padding: 0.35pc 0.85pc;
+    border-radius: 2pc;
     font-size: 0.7pc;
     font-weight: 800;
 }
 
 .badge_vitoria {
-    background-color: rgba(201, 26, 47, 0.1);
-    color: var(--vermelho);
+    background-color: #e8f5e9;
+    color: #2e7d32;
 }
 
 .badge_derrota {
-    background-color: #f3eeef;
-    color: var(--cor_subTitulo);
+    background-color: #ffebee;
+    color: #d32f2f;
 }
 
 .tabela_vazia {

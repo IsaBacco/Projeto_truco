@@ -268,7 +268,7 @@ main{
 
 #paineis{
     display: grid;
-    grid-template-columns: 1.55fr 1fr;
+    grid-template-columns: 1fr;
     gap: 1pc;
 }
 
@@ -331,77 +331,4 @@ main{
 #grafico{
     position: relative;
     height: 12pc;
-}
-
-#formacoes{
-    display: flex;
-    flex-direction: column;
-    gap: 1.3pc;
-}
-
-#pontinhos{
-    color: var(--cor_subTitulo);
-    font-weight: bold;
-    letter-spacing: 0.1pc;
-}
-
-.time{
-    display: grid;
-    grid-template-columns: 1fr 1.5fr 4.5pc;
-    align-items: center;
-    gap: 0.8pc;
-}
-
-.time h4{
-    font-size: 0.85pc;
-}
-
-.time_info p,
-.time_placar p{
-    color: var(--cor_subTitulo);
-    font-size: 0.65pc;
-    margin-top: 0.2pc;
-}
-
-.time_placar{
-    text-align: right;
-}
-
-.barra_fundo{
-    height: 0.4pc;
-    background-color: #f0e9ea;
-    border-radius: 1pc;
-}
-
-.barra_cheia{
-    height: 100%;
-    border-radius: 1pc;
-    background: linear-gradient(90deg, #ed7d8c, var(--vermelho));
-}
-
-#progresso_solo{ width: 71%; }
-#progresso_vira{ width: 82%; }
-#progresso_zap{ width: 68%; }
-#progresso_naipe{ width: 64%; }
-
-#parceria{
-    display: flex;
-    align-items: center;
-    gap: 0.8pc;
-    padding: 0.8pc 1pc;
-    background-color: #f8f7f7;
-    border: 1px solid var(--borda_card);
-    border-radius: 0.7pc;
-    color: var(--cor_subTitulo);
-    font-size: 0.7pc;
-}
-
-#parceria b{
-    color: var(--preto);
-}
-
-#parceria_icone{
-    color: var(--vermelho);
-    font-size: 1.3pc;
-    font-weight: bold;
 }

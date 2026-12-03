@@ -105,6 +105,7 @@
                     <p class="partida_valendo" id="partida_valendo">VALENDO 1</p> 
 
                     <button id="btn_mais_uma" onclick="reiniciarPartida()">Mais uma rodada</button>
+                    <button id="btn_nova_mesa" onclick="novaMesa()">Nova mesa</button>
 
                 </div>
 
@@ -113,7 +114,7 @@
                     <!-- <img id="nipe_espada" src="./assets/espadas.png" alt=""> -->
                     <p class="dupla">EQUIPE 01</p>
                     <input  id="nome_time2" type="text" value="R||M">
-                    <p class="vitorias" id="vitorias_time1">0 VITÓRIAS</p>
+                    <p class="vitorias" id="vitorias_time2">0 VITÓRIAS</p>
                     <h1 class="ponto" id="ponto_time2">0</h1>
                     <div class="placar_botao">
                         <button id="btn_menos2" class="menosUm" onclick="subtrairPonto(2)">-1</button>
@@ -379,7 +380,7 @@
 </body>
 </html>
 
-    <script>
+<script>
 
     let valendo = 1;
     let ponto1 = 0;
@@ -622,6 +623,18 @@
 
         vitoria.innerHTML = ``;
         vitoria.style.display = "none";
+
+    }
+
+    
+    function novaMesa(){
+
+        reiniciarPartida();
+
+        vitorias1 = 0;
+        vitorias2 = 0;
+
+        atualizarVitorias();
 
     }
 

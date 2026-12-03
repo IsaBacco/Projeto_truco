@@ -422,7 +422,7 @@ main{
 }
 
 /* !!!!!!!! */
-#btn_mais_uma{
+#btn_mais_uma, #btn_nova_mesa{
     display: none;
     background-color: #191a17;
     border: 2px solid var(--borda_btMeno);
@@ -432,7 +432,8 @@ main{
     border-radius: 2pc;
 }
 
-#placar_placar:has(#vitoria[style*="display: block"]) #btn_mais_uma{
+#placar_placar:has(#vitoria[style*="display: block"]) #btn_mais_uma,
+#placar_placar:has(#vitoria[style*="display: block"]) #btn_nova_mesa{
     display: block;
 }
 #vitoria {
