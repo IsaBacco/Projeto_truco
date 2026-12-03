@@ -1,7 +1,7 @@
 # Truco
 
 
-## ♟️ Sobre o projeto
+## Sobre o projeto
 
 O site de truco é o projeto individual da disciplina de Pesquisa e Inovação do curso de Análise e Desenvolvimento de Sistemas da SPTech. O site foi a criação de um desejo pessoal de guardar todas as minhas partidas com meus amigos de forma dinâmica. 
 
